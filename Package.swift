@@ -231,7 +231,7 @@ let package = Package(
                 .target(name: "Stripe Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Client", package: "http-client"),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["Licensing"])),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
