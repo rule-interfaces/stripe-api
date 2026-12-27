@@ -13,7 +13,8 @@ extension Stripe.API {
         intents: [Stripe.Payment.Intent] = [],
         prices: [Stripe.Price] = [],
         invoices: [Stripe.Invoice] = [],
-        transactions: [Stripe.Balance.Transaction] = []
+        transactions: [Stripe.Balance.Transaction] = [],
+        payouts: [Stripe.Payout] = []
     ) -> Self {
         Self(
             checkout: Stripe.Checkout.API(sessions: .holding(sessions)),
@@ -29,6 +30,7 @@ extension Stripe.API {
             invoices: .holding(invoices),
             refunds: .holding(refunds),
             disputes: .holding(disputes),
+            payouts: .holding(payouts),
             balance: Stripe.Balance.API(transactions: .holding(transactions)),
             connect: .holding(accounts)
         )

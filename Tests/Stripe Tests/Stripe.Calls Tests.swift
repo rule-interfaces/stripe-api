@@ -81,6 +81,29 @@ extension Stripe.API.Test.Unit {
     }
 
     @Test
+    func `payouts are listed by status and by the days they arrive`() async throws {
+        let page = Stripe.Payout.Page(limit: 100, status: .paid, arrivalDate: .init(from: 10, before: 20))
+        let call = Stripe.API.Call.payouts(.list(page))
+        #expect(try Stripe.API.router.request(for: call).target.reference.hasPrefix("/v1/payouts?limit=100&status=paid&arrival_date"))
+        #expect(try Stripe.API.Laws.reads(call))
+
+        let payouts = [9, 10, 19, 20].map { day in
+            Stripe.Payout(id: .init("po_\(day)"), amount: 1200, currency: .init(.eur), status: .paid, arrivalDate: day, created: 1)
+        }
+        let stripe = Stripe.API(sending: Stripe.API.served(.holding([], payouts: payouts)))
+        let limit = try #require(Operation.Walk.Limit(pages: 10, items: 100))
+        let first = Stripe.Payout.Page(limit: 1, status: .paid, arrivalDate: .init(from: 10, before: 20))
+        #expect(try await Stripe.Payouts.List.walk(on: stripe.payouts, from: first, limit: limit) == Array(payouts[1...2]))
+    }
+
+    @Test
+    func `the transactions of one payout are asked for by its id`() throws {
+        let call = Stripe.API.Call.balance(.transactions(.list(.init(payout: "po_1"))))
+        #expect(try Stripe.API.router.request(for: call).target.reference == "/v1/balance_transactions?payout=po_1")
+        #expect(try Stripe.API.Laws.reads(call))
+    }
+
+    @Test
     func `a portal session is created with the customer and the address to return to`() throws {
         let create = Stripe.Billing.Portal.Session.Create(customer: "cus_1", returnURL: try .init("https://example.com/account"))
         let call = Stripe.API.Call.billing(.portal(.sessions(.create(create))))
