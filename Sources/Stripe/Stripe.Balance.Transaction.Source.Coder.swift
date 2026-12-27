@@ -2,7 +2,7 @@ import Byte
 public import JSON
 
 extension Stripe.Balance.Transaction.Source {
-    @frozen public struct Coder: Sendable {
+    @frozen public struct Coder: Hashable, Sendable {
         public init() {}
     }
 }
