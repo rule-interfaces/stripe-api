@@ -82,9 +82,12 @@ extension Stripe.API.Test.Unit {
 
     @Test
     func `payouts are listed by status and by the days they arrive`() async throws {
-        let page = Stripe.Payout.Page(limit: 100, status: .paid, arrivalDate: .init(from: 10, before: 20))
+        let page = Stripe.Payout.Page(limit: 100, status: .paid, arrivalDate: .init(gte: 10, lt: 20))
         let call = Stripe.API.Call.payouts(.list(page))
-        #expect(try Stripe.API.router.request(for: call).target.reference.hasPrefix("/v1/payouts?limit=100&status=paid&arrival_date"))
+        #expect(
+            try Stripe.API.router.request(for: call).target.reference
+                == "/v1/payouts?limit=100&status=paid&arrival_date%5Bgte%5D=10&arrival_date%5Blt%5D=20"
+        )
         #expect(try Stripe.API.Laws.reads(call))
 
         let payouts = [9, 10, 19, 20].map { day in
@@ -92,7 +95,7 @@ extension Stripe.API.Test.Unit {
         }
         let stripe = Stripe.API(sending: Stripe.API.served(.holding([], payouts: payouts)))
         let limit = try #require(Operation.Walk.Limit(pages: 10, items: 100))
-        let first = Stripe.Payout.Page(limit: 1, status: .paid, arrivalDate: .init(from: 10, before: 20))
+        let first = Stripe.Payout.Page(limit: 1, status: .paid, arrivalDate: .init(gte: 10, lt: 20))
         #expect(try await Stripe.Payouts.List.walk(on: stripe.payouts, from: first, limit: limit) == Array(payouts[1...2]))
     }
 

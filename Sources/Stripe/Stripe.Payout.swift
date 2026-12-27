@@ -3,7 +3,6 @@ public import JSON_Macros
 import Product_Macro
 
 extension Stripe {
-    /// Money Stripe sends from the account's balance to its bank account.
     @Memberwise
     @Coded(keys: .snake, nulls: .omitted)
     @frozen public struct Payout: JSON.Coded, Hashable, Sendable, Identifiable {

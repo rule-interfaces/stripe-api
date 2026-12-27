@@ -10,7 +10,6 @@ extension Stripe.Balance.Transaction {
     @frozen public struct Page: Form.Coded, JSON.Coded, Hashable, Sendable {
         public var limit: Cardinal?
         public var startingAfter: Stripe.Identifier<Stripe.Balance.Transaction>?
-        /// Only the transactions this automatic payout paid out.
         public var payout: Stripe.Identifier<Stripe.Payout>?
         @Absent([])
         public var expand: [Stripe.Each<Expansion>]
