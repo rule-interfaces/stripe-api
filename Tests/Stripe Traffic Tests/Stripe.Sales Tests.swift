@@ -245,6 +245,16 @@
         }
 
         @Test
+        func `a booking in a currency without minor units has no amount, and is noted`() async throws {
+            let charged = "{\"id\":\"ch_cs_1\",\"object\":\"charge\",\"refunded\":false,\"disputed\":false}"
+            let bookings = [booking("txn_1", "charge", 500, source: charged, currency: "xau")]
+            let ledger = try await #require(sales(["": page([session("cs_1", "x")])], bookings: bookings)).ledger()
+
+            #expect(ledger.note == "no amount for txn_1")
+            #expect(lines(ledger) == ["checkout x 1 0 ", "sale x 1 0 "])
+        }
+
+        @Test
         func `a list longer than the limit gives no ledger`() async throws {
             let sales = try #require(sales(bookings: bookings, pages: 2))
 
