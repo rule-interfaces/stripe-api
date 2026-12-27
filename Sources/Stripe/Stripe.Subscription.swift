@@ -22,8 +22,12 @@ extension Stripe {
 
 extension Stripe.Subscription {
     public var quantity: Cardinal? {
-        guard let items, !items.data.isEmpty else { return nil }
-        return items.data.compactMap(\.quantity).reduce(Cardinal.zero, +)
+        get throws(Cardinal.Error) {
+            guard let items, !items.data.isEmpty else { return nil }
+            var sum = Cardinal.zero
+            for quantity in items.data.lazy.compactMap(\.quantity) { sum = try sum.add.exact(quantity) }
+            return sum
+        }
     }
 
     public var periodEnd: Int64? {

@@ -8,6 +8,17 @@ import Testing
 
 extension Stripe.API.Test.Unit {
     @Test
+    func `the seats of a subscription add up over its items, and a sum past the largest count is refused`() throws {
+        func subscription(_ quantities: [Cardinal?]) -> Stripe.Subscription {
+            .init(id: "sub_1", items: .init(data: quantities.map { .init(id: "si_1", quantity: $0) }))
+        }
+
+        #expect(try subscription([]).quantity == nil)
+        #expect(try subscription([2, nil, 3]).quantity == 5)
+        #expect(throws: Cardinal.Error.overflow) { try subscription([Cardinal(UInt.max), 1]).quantity }
+    }
+
+    @Test
     func `a discount is read as the discount built from its id, start and end`() throws {
         let recorded = #"{"id":"di_1","object":"discount","start":1800000000,"end":1802592000}"#
 
@@ -101,7 +112,7 @@ extension Stripe.API.Test.Unit {
         #expect(item.price?.recurring == .init(interval: .month, count: 1))
         #expect(item.price?.unitAmount == 1_200)
         #expect(item.price?.product?.id == "prod_1")
-        #expect(subscription.quantity == 3)
+        #expect(try subscription.quantity == 3)
         #expect(subscription.periodEnd == 1_746_057_600)
         #expect(subscription.latestInvoice?.object?.confirmationSecret?.clientSecret == "pi_1_secret_2")
         #expect(subscription.latestInvoice?.object?.due == 3_600)
@@ -126,7 +137,7 @@ extension Stripe.API.Test.Integration {
         )
         #expect(created.id == "sub_test_k1")
         #expect(created.status == .incomplete)
-        #expect(created.quantity == 4)
+        #expect(try created.quantity == 4)
         #expect(created.latestInvoice?.object?.confirmationSecret?.clientSecret == "pi_test_secret_test")
 
         let changed = try await stripe.subscriptions.update(
@@ -134,7 +145,7 @@ extension Stripe.API.Test.Integration {
             .init(items: [.kept("si_1", quantity: 5), .deleted("si_2")], proration: .invoice, willCancel: true)
         )
         #expect(changed.items?.data.map(\.id) == ["si_1"])
-        #expect(changed.quantity == 5)
+        #expect(try changed.quantity == 5)
         #expect(changed.willCancel == true)
         #expect(try await stripe.subscriptions.cancel(id: "sub_1").status == .canceled)
         await #expect(throws: Stripe.Failure.refused(.missing("price_9", kind: "price"), .badRequest)) {
