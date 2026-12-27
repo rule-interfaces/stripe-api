@@ -1,3 +1,3 @@
 extension Stripe {
-    @frozen public enum Tax {}
+    public enum Tax {}
 }

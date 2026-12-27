@@ -1,3 +1,3 @@
 extension Stripe.Billing {
-    @frozen public enum Portal {}
+    public enum Portal {}
 }

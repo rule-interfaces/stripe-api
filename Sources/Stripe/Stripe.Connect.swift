@@ -1,3 +1,3 @@
 extension Stripe {
-    @frozen public enum Connect {}
+    public enum Connect {}
 }

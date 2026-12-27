@@ -1,3 +1,3 @@
 extension Stripe.Customer {
-    @frozen public enum Invoice {}
+    public enum Invoice {}
 }

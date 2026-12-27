@@ -2,7 +2,6 @@ import Interface_Test_Support
 public import Stripe
 
 extension Stripe.API {
-    @frozen
     public enum Laws {}
 }
 

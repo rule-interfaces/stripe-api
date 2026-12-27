@@ -1,1 +1,1 @@
-@frozen public enum Stripe {}
+public enum Stripe {}
