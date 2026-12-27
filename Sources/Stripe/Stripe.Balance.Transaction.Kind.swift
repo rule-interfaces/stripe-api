@@ -21,4 +21,8 @@ extension Stripe.Balance.Transaction.Kind {
     public static var fee: Self { Self(rawValue: "stripe_fee") }
 }
 
+extension Stripe.Balance.Transaction.Kind: CustomStringConvertible {
+    public var description: String { rawValue }
+}
+
 extension Stripe.Balance.Transaction.Kind: JSON.Coded {}

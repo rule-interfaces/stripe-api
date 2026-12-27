@@ -27,6 +27,12 @@ struct `Stripe.Balance Tests` {
         """
 
     @Test
+    func `a kind of transaction reads as Stripe writes it`() {
+        #expect(Stripe.Balance.Transaction.Kind.fee.description == "stripe_fee")
+        #expect("\(Stripe.Balance.Transaction.Kind.charge)" == "charge")
+    }
+
+    @Test
     func `balance transactions are listed by page with each source expanded`() throws {
         let call = Stripe.API.Call.balance(
             .transactions(.list(.init(limit: 100, startingAfter: "txn_1", expand: [.init(.source)])))
