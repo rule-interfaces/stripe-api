@@ -174,7 +174,7 @@
             let next = Licensing.Usage.Day(containing: Self.at(1_800_000_000 + 86_400))
             #expect(try await metering.report(.init(holder: "account-7", day: next, units: 0), at: Self.at(1_800_180_000)))
             #expect(try await metering.report(.init(holder: "account-7", day: next, units: 9), at: Self.at(1_800_180_100)) == false)
-            #expect(Self.events(recording).count == 1)
+            #expect(Self.events(recording).map(\.payload["value"]) == ["42", "0"])
         }
 
         @Test(.timeLimit(.minutes(1))) func `a day Stripe did not take is sent again under the same identifier, with the units first reported`() async throws {
