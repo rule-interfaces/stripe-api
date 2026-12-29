@@ -9,6 +9,7 @@ import IETF_RFC_9110
 import Interface
 import JSON
 import Operation_Walk
+import Standard_Library_Extensions_Test_Support
 import Stripe
 import Stripe_Test_Support
 import Testing
@@ -80,7 +81,7 @@ extension Stripe.API.Test.Unit {
         #expect(try Stripe.API.Laws.reads(call))
     }
 
-    @Test
+    @Test(.hang)
     func `payouts are listed by status and by the days they arrive`() async throws {
         let page = Stripe.Payout.Page(limit: 100, status: .paid, arrivalDate: .init(gte: 10, lt: 20))
         let call = Stripe.API.Call.payouts(.list(page))
