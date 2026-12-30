@@ -6,6 +6,10 @@ extension Stripe {
 }
 
 extension Stripe.Mode {
+    public init(livemode: Bool) {
+        self = livemode ? .live : .test
+    }
+
     public init?(key: String) {
         if key.hasPrefix("sk_live_") || key.hasPrefix("rk_live_") {
             self = .live
@@ -16,10 +20,10 @@ extension Stripe.Mode {
         }
     }
 
-    public init?(_ session: Stripe.Checkout.Session.ID) {
-        if session.description.hasPrefix("cs_live_") {
+    public init?(session id: String) {
+        if id.hasPrefix("cs_live_") {
             self = .live
-        } else if session.description.hasPrefix("cs_test_") {
+        } else if id.hasPrefix("cs_test_") {
             self = .test
         } else {
             return nil

@@ -10,15 +10,15 @@
         public static func stripe(
             _ stripe: Stripe.API,
             secret: Swift.String,
-            billingAddress: Stripe.Checkout.Session.Create.Collection,
-            managedPayments: Stripe.Checkout.Session.Create.Toggle
+            billingAddress: Stripe.API.Checkout.Sessions.Request.Create.BillingAddressCollection,
+            managedPayments: Stripe.API.Checkout.Sessions.Request.Create.ManagedPayments
         ) -> Self {
             Self(
                 open: { input throws(Licensing.Checkout.Failure) in
-                    guard let create = Stripe.Checkout.Session.Create(input.offer, billingAddress: billingAddress, managedPayments: managedPayments) else { throw .unavailable(0) }
-                    let session: Stripe.Checkout.Session
+                    guard let create = Stripe.API.Checkout.Sessions.Request.Create(input.offer, billingAddress: billingAddress, managedPayments: managedPayments) else { throw .unavailable(0) }
+                    let session: Stripe.CheckoutSession
                     do throws(Stripe.Failure) {
-                        session = try await stripe.checkout.sessions.create(create, key: nil)
+                        session = try await stripe.checkout.sessions.create(.init(), create)
                     } catch {
                         throw Licensing.Checkout.Failure(error)
                     }
@@ -26,14 +26,14 @@
                 },
                 report: { input throws(Licensing.Checkout.Failure) in
                     let reading = input.reading
-                    let event = Stripe.Billing.Meter.Event.Create(
-                        name: reading.event,
-                        payload: [Self.customer: reading.customer, Self.value: "\(Swift.Int(clamping: reading.units))"],
-                        identifier: .init(reading.identifier),
-                        timestamp: reading.moment.seconds
-                    )
                     do throws(Stripe.Failure) {
-                        _ = try await stripe.billing.meter.events.create(event, key: .init(reading.identifier))
+                        _ = try await Stripe.Path(stripe).billing.meterEvents.create(
+                            eventName: reading.event,
+                            payload: [Self.customer: reading.customer, Self.value: "\(Swift.Int(clamping: reading.units))"],
+                            identifier: reading.identifier,
+                            timestamp: reading.moment.seconds,
+                            idempotencyKey: reading.identifier
+                        )
                     } catch {
                         throw Licensing.Checkout.Failure(error)
                     }
@@ -51,11 +51,10 @@
             key: Swift.String,
             secret: Swift.String,
             over client: HTTP.Client,
-            billingAddress: Stripe.Checkout.Session.Create.Collection,
-            managedPayments: Stripe.Checkout.Session.Create.Toggle,
-            version: Stripe.Version = "2025-03-31.basil"
+            billingAddress: Stripe.API.Checkout.Sessions.Request.Create.BillingAddressCollection,
+            managedPayments: Stripe.API.Checkout.Sessions.Request.Create.ManagedPayments
         ) -> Self {
-            guard let stripe = Licensing.Checkout.api(key: key, version: version, over: client) else {
+            guard let stripe = Licensing.Checkout.api(key: key, over: client) else {
                 return Self(
                     open: { _ throws(Licensing.Checkout.Failure) in throw .unavailable(0) },
                     report: { _ throws(Licensing.Checkout.Failure) in throw .unavailable(0) },

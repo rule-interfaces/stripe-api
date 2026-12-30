@@ -18,25 +18,22 @@
         static let secret = "whsec_invented"
 
         static func session(
-            _ id: Stripe.Checkout.Session.ID = "cs_test_1",
-            payment: Stripe.Checkout.Session.Paid = .paid,
-            status: Stripe.Checkout.Session.Status = .complete,
-            intent: Stripe.Identifier<Stripe.Payment.Intent> = "pi_1",
-            email: Stripe.Contact = "buyer@example.com"
-        ) -> Stripe.Checkout.Session {
-            .init(
-                id: id,
-                created: 1_800_000_000,
-                livemode: .test,
-                mode: .payment,
-                status: status,
-                url: nil,
-                metadata: [:],
-                payment: payment,
-                link: .id("plink_1"),
-                intent: .id(intent),
-                details: .init(email: email)
-            )
+            _ id: String = "cs_test_1",
+            payment: Stripe.CheckoutSession.PaymentStatus = .paid,
+            status: Stripe.CheckoutSession.Status = .complete,
+            intent: String = "pi_1",
+            email: String = "buyer@example.com"
+        ) -> Stripe.CheckoutSession {
+            var session = Stripe.CheckoutSession.invented(1)
+            session.id = id
+            session.created = 1_800_000_000
+            session.status = status
+            session.metadata = [:]
+            session.paymentStatus = payment
+            session.paymentLink = .id("plink_1")
+            session.paymentIntent = .id(intent)
+            session.customerDetails = .init(email: email)
+            return session
         }
 
         static func purchases(_ stripe: Stripe.API) -> Licensing.Shop.Purchases {
@@ -44,7 +41,7 @@
         }
 
         static func delivery(_ body: String, signedWith secret: String = secret, at moment: Int64 = 1_800_000_000) -> Licensing.Checkout.Delivery {
-            let bytes = Array(body.utf8)
+            let bytes = Array(Stripe.Example.event(body).utf8)
             return .init(
                 body: bytes,
                 signature: Stripe.Webhook.Signature(of: bytes, stamp: String(moment), secret: secret).description,
@@ -116,13 +113,13 @@
 
         @Test func `paid, waiting and lapsed follow the session's status and payment`() async throws {
             let sessions = [
-                Self.session("cs_test_1"), Self.session("cs_test_2", payment: .waived), Self.session("cs_test_3", payment: .unpaid),
+                Self.session("cs_test_1"), Self.session("cs_test_2", payment: .noPaymentRequired), Self.session("cs_test_3", payment: .unpaid),
                 Self.session("cs_test_4", payment: .unpaid, status: .open), Self.session("cs_test_5", payment: .unpaid, status: .expired),
             ]
             let purchases = Self.purchases(.holding(sessions))
             var found: [Licensing.Shop.Purchase.Payment] = []
             for session in sessions {
-                found.append(try #require(try await purchases.find(id: session.id.description)).payment)
+                found.append(try #require(try await purchases.find(id: session.id)).payment)
             }
             #expect(found == [.paid, .paid, .waiting, .waiting, .lapsed])
         }
@@ -133,9 +130,9 @@
             ]
             for charge in charges {
                 var session = Self.session()
-                session.intent = .object(
-                    .init(id: "pi_1", latestCharge: .object(.init(id: "ch_1", refunded: charge.refunded, disputed: charge.disputed)))
-                )
+                var intent = Stripe.PaymentIntent.invented("pi_1")
+                intent.latestCharge = .object(.init(.invented("ch_1", refunded: charge.refunded, disputed: charge.disputed)))
+                session.paymentIntent = .object(.init(intent))
                 let purchase = try #require(try await Self.purchases(.holding([session])).find(id: "cs_test_1"))
 
                 #expect(purchase.email?.written == "buyer@example.com")
@@ -161,17 +158,17 @@
                     Self.session("cs_test_3", intent: "pi_3"), Self.session("cs_test_4", intent: "pi_4"),
                 ],
                 refunds: [
-                    .init(id: "re_1", status: .succeeded, paymentIntent: .id("pi_1"), charge: .object(.init(id: "ch_1", refunded: true, disputed: false))),
-                    .init(id: "re_2", status: .succeeded, paymentIntent: .id("pi_2"), charge: .object(.init(id: "ch_2", refunded: false, disputed: false))),
-                    .init(id: "re_3", status: .pending, paymentIntent: .id("pi_3"), charge: .object(.init(id: "ch_3", refunded: true, disputed: false))),
+                    .invented("re_1", charge: .object(.init(.invented("ch_1", refunded: true))), intent: "pi_1"),
+                    .invented("re_2", charge: .object(.init(.invented("ch_2"))), intent: "pi_2"),
+                    .invented("re_3", status: "pending", charge: .object(.init(.invented("ch_3", refunded: true))), intent: "pi_3"),
                 ],
-                disputes: [.init(id: "dp_1", paymentIntent: .id("pi_4"))]
+                disputes: [.invented("dp_1", intent: "pi_4")]
             )
 
             #expect(try await Self.purchases(stripe).refunded() == ["cs_test_1", "cs_test_4"])
         }
 
-        @Test func `an emailed licence is marked license_sent on the session, asking with the acacia version`() async throws {
+        @Test func `an emailed licence is marked license_sent on the session, asking with the version of the description`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await.
             let asked = Mutex<[HTTP.Router.Request]>([])
             var marked = Self.session()
@@ -186,7 +183,7 @@
             #expect(try await purchases.mailed(id: "cs_test_1"))
             try await purchases.mark(id: "cs_test_1")
             let requests = asked.withLock { $0 }
-            #expect(requests.map { $0.headers[Stripe.Version.field].first?.text } == ["2024-11-20.acacia", "2024-11-20.acacia"])
+            #expect(requests.map { $0.headers[Stripe.Version.field].first?.text } == [Stripe.Version.described.description, Stripe.Version.described.description])
             #expect(requests.last?.content.map { String(decoding: $0.map(\.underlying), as: UTF8.self) } == "metadata%5Blicense_sent%5D=true")
             #expect(try await Self.purchases(.holding([Self.session()])).mailed(id: "cs_test_1") == false)
         }

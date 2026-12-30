@@ -8,7 +8,7 @@
     extension Licensing.Checkout.Event {
         init(_ delivery: Licensing.Checkout.Delivery, secret: Swift.String, tolerance: Swift.Duration, company: Swift.String) throws(Licensing.Checkout.Failure) {
             let event = try Licensing.Checkout.event(delivery, secret: secret, tolerance: tolerance)
-            let object = event.data.object.json
+            let object = event.data.object
             switch event.kind {
             case .completed, .succeeded:
                 guard Swift.String(object["metadata"]["sale"] as JSON?) == Licensing.Checkout.sale else {
@@ -41,7 +41,7 @@
                 } catch {
                     throw .malformed
                 }
-                self = .ended(subscription: subscription.id.description)
+                self = .ended(subscription: subscription.id)
 
             case .refunded:
                 let charge: Stripe.Charge
@@ -50,11 +50,11 @@
                 } catch {
                     throw .malformed
                 }
-                guard let intent = charge.intent, let returned = charge.amountRefunded, returned > 0 else {
+                guard let intent = charge.paymentIntent?.id, charge.amountRefunded > 0 else {
                     self = .other
                     return
                 }
-                self = .refunded(intent: intent.description, total: Cardinal(UInt(clamping: returned)), test: event.livemode == .test)
+                self = .refunded(intent: intent, total: Cardinal(UInt(clamping: charge.amountRefunded)), test: !event.livemode)
 
             case .disputed, .declined, .settled, .charged, .refused, .added, .altered, .removed, nil:
                 self = .other
@@ -62,38 +62,38 @@
         }
 
         init(paid event: Stripe.Event, company key: Swift.String) throws(Licensing.Checkout.Failure) {
-            let session: Stripe.Checkout.Session
+            let session: Stripe.CheckoutSession
             do throws(JSON.Error) {
                 session = try event.object()
             } catch {
                 throw .malformed
             }
-            guard session.payment == .paid || session.payment == .waived else {
+            guard session.paymentStatus == .paid || session.paymentStatus == .noPaymentRequired else {
                 self = .other
                 return
             }
-            guard let email = session.details?.email?.rawValue,
+            guard let email = session.customerDetails?.email,
                 let plan = session.metadata?["plan"],
                 let term = session.metadata?["term"].flatMap(Licensing.Grant.Term.init(rawValue:)),
                 let amount = session.amountTotal,
-                let currency = session.currency
+                let currency = session.currency?.value
             else { throw .malformed }
             let company = session.customFields.first { $0.key == key }?.text?.value
             self = .paid(
                 .init(
-                    payment: session.id.description,
-                    licensee: [company, session.details?.name].compactMap { $0 }.first { !$0.isEmpty } ?? email,
+                    payment: session.id,
+                    licensee: [company, session.customerDetails?.name].compactMap { $0 }.first { !$0.isEmpty } ?? email,
                     email: Licensing.Email(email),
                     plan: plan,
                     term: term,
                     amount: Cardinal(UInt(clamping: amount)),
-                    tax: Cardinal(UInt(clamping: session.totals?.amountTax ?? 0)),
-                    currency: currency.code,
-                    subscription: session.subscription?.id.description,
-                    test: event.livemode == .test,
+                    tax: Cardinal(UInt(clamping: session.totalDetails?.amountTax ?? 0)),
+                    currency: currency,
+                    subscription: session.subscription?.id,
+                    test: !event.livemode,
                     holder: session.metadata?["holder"],
-                    customer: session.customer?.id.description,
-                    intent: session.intent?.id.description
+                    customer: session.customer?.id,
+                    intent: session.paymentIntent?.id
                 )
             )
         }
@@ -105,14 +105,14 @@
             } catch {
                 throw .malformed
             }
-            guard let subscription = invoice.parent?.subscriptionDetails?.subscription ?? invoice.subscription else { throw .malformed }
+            guard let subscription = invoice.parent?.subscriptionDetails?.subscription ?? invoice.subscription, let currency = invoice.currency.value else { throw .malformed }
             self = .received(
-                id: invoice.id.description,
-                subscription: subscription.id.description,
-                amount: Cardinal(UInt(clamping: invoice.paid)),
-                tax: Cardinal(UInt(clamping: invoice.paid - (invoice.net ?? invoice.paid))),
-                currency: invoice.currency.code,
-                test: event.livemode == .test
+                id: invoice.id,
+                subscription: subscription.id,
+                amount: Cardinal(UInt(clamping: invoice.amountPaid)),
+                tax: Cardinal(UInt(clamping: invoice.amountPaid - (invoice.totalExcludingTax ?? invoice.amountPaid))),
+                currency: currency,
+                test: !event.livemode
             )
         }
     }

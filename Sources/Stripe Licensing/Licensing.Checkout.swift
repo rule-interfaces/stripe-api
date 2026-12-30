@@ -14,18 +14,17 @@
             key: Swift.String,
             secret: Swift.String,
             over client: HTTP.Client,
-            taxCode: Stripe.Tax.Code,
-            company: Stripe.Checkout.Session.Create.Field,
-            billingAddress: Stripe.Checkout.Session.Create.Collection,
-            managedPayments: Stripe.Checkout.Session.Create.Toggle,
-            version: Stripe.Version = "2025-03-31.basil",
+            taxCode: Swift.String,
+            company: Stripe.API.Checkout.Sessions.Request.Create.CustomFields,
+            billingAddress: Stripe.API.Checkout.Sessions.Request.Create.BillingAddressCollection,
+            managedPayments: Stripe.API.Checkout.Sessions.Request.Create.ManagedPayments,
             tolerance: Swift.Duration = .seconds(300)
         ) -> Self {
-            let stripe = Self.api(key: key, version: version, over: client)
+            let stripe = Self.api(key: key, over: client)
             return Self(
                 open: { input throws(Failure) in
                     guard let stripe,
-                        let create = Stripe.Checkout.Session.Create(
+                        let create = Stripe.API.Checkout.Sessions.Request.Create(
                             input.purchase,
                             taxCode: taxCode,
                             company: company,
@@ -33,9 +32,9 @@
                             managedPayments: managedPayments
                         )
                     else { throw .unavailable(0) }
-                    let session: Stripe.Checkout.Session
+                    let session: Stripe.CheckoutSession
                     do throws(Stripe.Failure) {
-                        session = try await stripe.checkout.sessions.create(create, key: nil)
+                        session = try await stripe.checkout.sessions.create(.init(), create)
                     } catch {
                         throw Failure(error)
                     }
@@ -59,9 +58,9 @@
     }
 
     extension Licensing.Checkout {
-        static func api(key: Swift.String, version: Stripe.Version, over client: HTTP.Client) -> Stripe.API? {
+        static func api(key: Swift.String, over client: HTTP.Client) -> Stripe.API? {
             do throws(IETF.RFC.`9110`.Field.Error) {
-                return Stripe.API(over: try Stripe.client(key: key, version: version, over: client))
+                return Stripe.API(over: try Stripe.client(key: key, over: client))
             } catch {
                 return nil
             }
@@ -77,9 +76,9 @@
 
         static func portal(_ stripe: Stripe.API, customer: Swift.String, back: Swift.String) async throws(Failure) -> Swift.String {
             guard let back = Self.address(back) else { throw .unavailable(0) }
-            let portal: Stripe.Billing.Portal.Session
+            let portal: Stripe.BillingPortalSession
             do throws(Stripe.Failure) {
-                portal = try await stripe.billing.portal.sessions.create(.init(customer: .init(customer), returnURL: back))
+                portal = try await Stripe.Path(stripe).billingPortal.sessions.create(customer: customer, returnUrl: back.value)
             } catch {
                 throw Failure(error)
             }
@@ -100,8 +99,8 @@
             }
         }
 
-        static func page(_ address: IETF.RFC.`3986`.URI?) throws(Failure) -> Swift.String {
-            guard let address, address.scheme?.value == "https" else { throw .malformed }
+        static func page(_ text: Swift.String?) throws(Failure) -> Swift.String {
+            guard let address = text.flatMap(Self.address), address.scheme?.value == "https" else { throw .malformed }
             return address.description
         }
     }

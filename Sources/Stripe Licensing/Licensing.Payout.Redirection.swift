@@ -15,7 +15,7 @@
             case .completed, .succeeded, .paid, .deleted, .refunded, .disputed, .declined, .settled, .charged, .refused, nil: return nil
             }
             guard let account = event.account else { throw .malformed }
-            self.init(account: account.description, moment: Time.Instant(secondsSinceUnixEpoch: event.created), mode: event.livemode == .test ? .test : .live)
+            self.init(account: account, moment: Time.Instant(secondsSinceUnixEpoch: event.created), mode: event.livemode ? .live : .test)
         }
     }
 #endif

@@ -3,6 +3,8 @@
     import HTTP_Client
     import HTTP_Client_Interface
     import HTTP_Router
+    import Interface
+    import Interface_Test_Support
     import Licensing
     import Licensing_Sale
     import Stripe_Licensing
@@ -16,9 +18,8 @@
 
         static var payouts: Licensing.Payouts {
             get throws {
-                let address: Stripe.Contact = "ada@example.com"
-                let ready = Stripe.Account(id: "acct_ready", email: address, payable: true, submitted: true)
-                let unready = Stripe.Account(id: "acct_new", email: address, payable: false, submitted: false)
+                let ready = Stripe.Account.invented("acct_ready", payable: true)
+                let unready = Stripe.Account.invented("acct_new", payable: false)
                 return .stripe(Stripe.API(sending: Stripe.API.served(.holding([], accounts: [ready, unready]))))
             }
         }
@@ -39,40 +40,24 @@
         }
 
         actor Opened {
-            var accounts: [Stripe.Accounts.Create.Input] = []
-            func record(_ account: Stripe.Accounts.Create.Input) { accounts.append(account) }
+            var accounts: [Stripe.API.Accounts.Create.Input] = []
+            func record(_ account: Stripe.API.Accounts.Create.Input) { accounts.append(account) }
         }
 
         @Test(.timeLimit(.minutes(1))) func `an opened account carries the person's key as its metadata and as its idempotency key, and names no creator`() async throws {
             let opened = Opened()
             let held = Stripe.API.holding([])
-            let accounts = Stripe.Accounts(
-                create: { input throws(Stripe.Failure) in
+            var recorded = held
+            recorded.accounts = Stripe.API.Accounts(
+                answering: Interface.Replaced(held.accounts, Stripe.API.Accounts.Create.self) { input throws(Stripe.Failure) in
                     await opened.record(input)
-                    return try await held.connect.accounts.create(input.account, key: input.key)
-                },
-                retrieve: { input throws(Stripe.Failure) in try await held.connect.accounts.retrieve(id: input.id) }
+                    return try await held.accounts.create(input.headers, input.request)
+                }
             )
-            let payouts = Licensing.Payouts.stripe(
-                Stripe.API(
-                    checkout: held.checkout,
-                    customers: held.customers,
-                    coupons: held.coupons,
-                    payment: held.payment,
-                    billing: held.billing,
-                    subscriptions: held.subscriptions,
-                    prices: held.prices,
-                    invoices: held.invoices,
-                    refunds: held.refunds,
-                    disputes: held.disputes,
-                    payouts: held.payouts,
-                    balance: held.balance,
-                    connect: Stripe.Connect.API(accounts: accounts, links: held.connect.links, transfers: held.connect.transfers)
-                )
-            )
+            let payouts = Licensing.Payouts.stripe(recorded)
             _ = try await payouts.open(payee: .init(rawValue: "person-7"), email: .init("ada@example.com"))
-            #expect(await opened.accounts.map(\.account.metadata) == [["payee": "person-7"]])
-            #expect(await opened.accounts.map(\.key?.description) == ["payee-person-7"])
+            #expect(await opened.accounts.map(\.request.metadata) == [.set(["payee": "person-7"])])
+            #expect(await opened.accounts.map(\.headers.idempotencyKey) == ["payee-person-7"])
         }
 
         @Test(.timeLimit(.minutes(1))) func `a month's share is paid once the account is ready, as one transfer per currency under the payout's key`() async throws {

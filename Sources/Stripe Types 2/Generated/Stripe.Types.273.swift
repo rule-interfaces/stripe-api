@@ -1,0 +1,28 @@
+public import JSON
+public import JSON_Macros
+public import Stripe_Types_1
+
+extension Stripe {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TaxProductRegistrationsResourceCountryOptionsSimplified: Hashable, Sendable, JSON.Coded {
+        public let type: Stripe.TaxProductRegistrationsResourceCountryOptionsSimplified.TypeValue
+
+        public init() {
+            self.type = .simplified
+        }
+
+        private init(type: Stripe.TaxProductRegistrationsResourceCountryOptionsSimplified.TypeValue) {
+            self.type = type
+        }
+    }
+}
+
+extension Stripe.TaxProductRegistrationsResourceCountryOptionsSimplified.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Stripe.TaxProductRegistrationsResourceCountryOptionsSimplified {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case simplified
+    }
+}

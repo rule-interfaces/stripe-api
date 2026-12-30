@@ -10,10 +10,10 @@ extension Stripe {
     }
 }
 
-extension Stripe.Version: ExpressibleByStringLiteral {
-    public init(stringLiteral value: String) {
-        self.init(rawValue: value)
-    }
+extension Stripe.Version {
+
+    // SOURCE: Tests/Fixtures/openapi.json, info.version: the version whose requests and replies the generated types are.
+    public static let described = Self(rawValue: "2026-12-16.endive")
 }
 
 extension Stripe.Version: CustomStringConvertible {

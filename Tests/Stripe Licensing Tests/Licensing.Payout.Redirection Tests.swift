@@ -2,6 +2,7 @@
     import Licensing
     import Stripe
     import Stripe_Licensing
+    import Stripe_Test_Support
     import Testing
     import Time
 
@@ -11,7 +12,7 @@
         static func delivery(_ type: String, account: String? = "acct_1", secret: String = "whsec_accounts", live: Bool = true) -> Licensing.Checkout.Delivery {
             let account = account.map { #""account":"\#($0)","# } ?? ""
             let body = #"{"id":"evt_1","object":"event",\#(account)"created":1799999990,"livemode":\#(live),"type":"\#(type)","data":{"object":{"id":"ba_1","object":"bank_account"}}}"#
-            let bytes = Array(body.utf8)
+            let bytes = Array(Stripe.Example.event(body).utf8)
             return .init(
                 body: bytes,
                 signature: Stripe.Webhook.Signature(of: bytes, stamp: String(moment), secret: secret).description,

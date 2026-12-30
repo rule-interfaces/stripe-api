@@ -9,7 +9,7 @@
             let event = try Licensing.Checkout.event(delivery, secret: secret, tolerance: tolerance)
             switch event.kind {
             case .completed, .succeeded:
-                let session: Stripe.Checkout.Session
+                let session: Stripe.CheckoutSession
                 do throws(JSON.Error) {
                     session = try event.object()
                 } catch {
@@ -19,10 +19,10 @@
                 self = .bought(Licensing.Shop.Purchase(session))
 
             case .refunded, .disputed:
-                self = .returned(Licensing.Mode(event.livemode))
+                self = .returned(Licensing.Mode(Stripe.Mode(livemode: event.livemode)))
 
             case .paid, .deleted, .declined, .settled, .charged, .refused, .added, .altered, .removed, nil:
-                self = .other(Licensing.Mode(event.livemode))
+                self = .other(Licensing.Mode(Stripe.Mode(livemode: event.livemode)))
             }
         }
     }

@@ -1,0 +1,17 @@
+public import JSON
+public import JSON_Macros
+public import Stripe_Types_1
+public import Stripe_Types_5
+
+extension Stripe {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TerminalReaderReaderResourceProcessPaymentIntentAction: Hashable, Sendable, JSON.Coded {
+        public var paymentIntent: Stripe.Expandable<Stripe.PaymentIntent>
+        public var processConfig: Stripe.TerminalReaderReaderResourceProcessConfig?
+
+        public init(paymentIntent: Stripe.Expandable<Stripe.PaymentIntent>, processConfig: Stripe.TerminalReaderReaderResourceProcessConfig? = nil) {
+            self.paymentIntent = paymentIntent
+            self.processConfig = processConfig
+        }
+    }
+}

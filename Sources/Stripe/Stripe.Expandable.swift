@@ -1,29 +1,17 @@
-public import JSON
-
-extension Stripe {
-    @frozen public enum Expandable<Object: JSON.Coded & Identifiable & Hashable & Sendable>: Hashable, Sendable
-    where Object.ID: JSON.Coded & Hashable & Sendable {
-        case id(Object.ID)
-        indirect case object(Object)
+extension Stripe.Expandable where Value: Identifiable, Value.ID == String {
+    public var id: String {
+        switch self {
+        case .id(let id): id
+        case .object(let object): object.value.id
+        }
     }
 }
 
 extension Stripe.Expandable {
-    public var id: Object.ID {
-        switch self {
-        case .id(let id): id
-        case .object(let object): object.id
-        }
-    }
-
-    public var object: Object? {
+    public var object: Value? {
         switch self {
         case .id: nil
-        case .object(let object): object
+        case .object(let object): object.value
         }
     }
-}
-
-extension Stripe.Expandable: JSON.Coded {
-    public static var coder: Coder { .init() }
 }

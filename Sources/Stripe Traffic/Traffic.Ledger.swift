@@ -1,24 +1,24 @@
 #if Traffic
     import Cardinal
-    import ISO_4217
+    import Money
     import Stripe
     import Time
     import Traffic
 
     extension Traffic.Ledger {
-        init(of sales: Stripe.Sales, sessions: [Stripe.Checkout.Session], transactions: [Stripe.Balance.Transaction]) {
+        init(of sales: Stripe.Sales, sessions: [Stripe.CheckoutSession], transactions: [Stripe.BalanceTransaction]) {
             let booked = Dictionary(grouping: transactions.filter { $0.charge != nil }, by: \.charge)
             var entries: [Traffic.Ledger.Entry] = []
             var notes: [String] = []
-            var own: Set<Stripe.Identifier<Stripe.Charge>?> = []
-            for session in sessions where session.livemode == .live && sales.owns(session) {
-                let charge = session.intent?.object?.latestCharge?.object
-                let isPaid = session.status == .complete && session.payment == .paid
+            var own: Set<String?> = []
+            for session in sessions where session.livemode && sales.owns(session) {
+                let charge = session.paymentIntent?.object?.latestCharge?.object
+                let isPaid = session.status == .complete && session.paymentStatus == .paid
                 let isRefunded = charge?.refunded == true
                 let isKept = isPaid && !isRefunded
                 let channel =
                     sales.tests.contains(session.id) && !isKept
-                    ? .test : Traffic.Channel(reference: session.reference ?? "") ?? .unknown
+                    ? .test : Traffic.Channel(reference: session.clientReferenceId ?? "") ?? .unknown
                 let at = Time.Instant(secondsSinceUnixEpoch: session.created)
                 entries.append(.init(at: at, kind: .checkout, channel: channel, count: 1))
                 if session.status == .expired && !isPaid {
@@ -28,7 +28,7 @@
                 let bookings = (charge.flatMap { booked[$0.id] } ?? []).sorted { $0.created < $1.created }
                 guard bookings.contains(where: \.isSale) else {
                     notes.append("no ledger entry for \(session.id)")
-                    entries.append(.init(at: at, kind: .sale, channel: channel, count: 1, money: session.currency?.money(0)))
+                    entries.append(.init(at: at, kind: .sale, channel: channel, count: 1, money: session.currency.flatMap { Money(stripe: 0, in: $0) }))
                     continue
                 }
                 own.insert(charge?.id)
@@ -43,7 +43,7 @@
             if others > 0 && !fees.isEmpty {
                 notes.append("\(others) other charges share the Managed Payments fees")
             }
-            notes += (fees + booked.values.joined()).filter { $0.currency.money($0.net) == nil }.map { "no amount for \($0.id)" }
+            notes += (fees + booked.values.joined()).filter { Money(stripe: $0.net, in: $0.currency) == nil }.map { "no amount for \($0.id)" }
             self.init(entries: entries, note: notes.joined(separator: "; "))
         }
     }

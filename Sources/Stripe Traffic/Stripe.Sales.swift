@@ -14,9 +14,9 @@
 
             public let product: Traffic.Product
 
-            public let link: Stripe.Identifier<Stripe.Payment.Link>?
+            public let link: String?
 
-            public let tests: Set<Stripe.Checkout.Session.ID>
+            public let tests: Set<String>
 
             public let field: String
 
@@ -27,18 +27,17 @@
     extension Stripe.Sales {
         public init?(
             of product: Traffic.Product,
-            link: Stripe.Identifier<Stripe.Payment.Link>?,
-            tests: Set<Stripe.Checkout.Session.ID> = [],
+            link: String?,
+            tests: Set<String> = [],
             field: String = "app",
             limit: Operation.Walk.Limit,
             key: String,
-            over client: HTTP.Client,
-            version: Stripe.Version = "2025-03-31.basil"
+            over client: HTTP.Client
         ) {
             guard Stripe.Mode(key: key) == .live else { return nil }
             do throws(IETF.RFC.`9110`.Field.Error) {
                 self.init(
-                    stripe: Stripe.API(over: try Stripe.client(key: key, version: version, over: client)),
+                    stripe: Stripe.API(over: try Stripe.client(key: key, over: client)),
                     product: product,
                     link: link,
                     tests: tests,
@@ -52,8 +51,8 @@
     }
 
     extension Stripe.Sales {
-        func owns(_ session: Stripe.Checkout.Session) -> Bool {
-            session.metadata?[field] == product.slug || (link != nil && session.link?.id == link)
+        func owns(_ session: Stripe.CheckoutSession) -> Bool {
+            session.metadata?[field] == product.slug || (link != nil && session.paymentLink?.id == link)
         }
     }
 #endif

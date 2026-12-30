@@ -1,0 +1,183 @@
+public import Stripe_Contracts_6
+public import Stripe_Types
+public import Stripe_Types_7
+
+extension Stripe.Path {
+    public struct PaymentMethods: Sendable {
+        package let contract: StripeContracts.API
+    }
+}
+
+extension Stripe.Path {
+    public var paymentMethods: Stripe.Path.PaymentMethods { .init(contract: contract) }
+}
+
+extension Stripe.Path.PaymentMethods {
+    public func list(
+        allowRedisplay: StripeContracts6.PaymentMethods.Request.ListQuery.AllowRedisplay? = nil,
+        customer: String? = nil,
+        customerAccount: String? = nil,
+        endingBefore: String? = nil,
+        expand: [String]? = nil,
+        limit: Int64? = nil,
+        startingAfter: String? = nil,
+        type: StripeContracts6.PaymentMethods.Request.ListQuery.TypeValue? = nil
+    ) async throws(Stripe.Failure) -> StripeContracts6.PaymentMethods.Reply.List {
+        try await self.contract.paymentMethods.list(
+            StripeContracts6.PaymentMethods.Request.ListQuery(
+                allowRedisplay: allowRedisplay,
+                customer: customer,
+                customerAccount: customerAccount,
+                endingBefore: endingBefore,
+                expand: expand,
+                limit: limit,
+                startingAfter: startingAfter,
+                type: type
+            )
+        )
+    }
+
+    public func create(
+        acssDebit: StripeContracts6.PaymentMethods.Request.Create.AcssDebit? = nil,
+        affirm: [String: String]? = nil,
+        afterpayClearpay: [String: String]? = nil,
+        alipay: [String: String]? = nil,
+        allowRedisplay: StripeContracts6.PaymentMethods.Request.Create.AllowRedisplay? = nil,
+        alma: [String: String]? = nil,
+        amazonPay: [String: String]? = nil,
+        auBecsDebit: StripeContracts6.PaymentMethods.Request.Create.AuBecsDebit? = nil,
+        bacsDebit: StripeContracts6.PaymentMethods.Request.Create.BacsDebit? = nil,
+        bancontact: [String: String]? = nil,
+        billie: [String: String]? = nil,
+        billingDetails: StripeContracts6.PaymentMethods.Request.Create.BillingDetails? = nil,
+        bizum: [String: String]? = nil,
+        blik: [String: String]? = nil,
+        boleto: StripeContracts6.PaymentMethods.Request.Create.Boleto? = nil,
+        card: StripeContracts6.PaymentMethods.Request.Create.Card? = nil,
+        cashapp: [String: String]? = nil,
+        crypto: [String: String]? = nil,
+        custom: StripeContracts6.PaymentMethods.Request.Create.Custom? = nil,
+        customer: String? = nil,
+        customerBalance: [String: String]? = nil,
+        eps: StripeContracts6.PaymentMethods.Request.Create.Eps? = nil,
+        expand: [String]? = nil,
+        fpx: StripeContracts6.PaymentMethods.Request.Create.Fpx? = nil,
+        giropay: [String: String]? = nil,
+        grabpay: [String: String]? = nil,
+        ideal: StripeContracts6.PaymentMethods.Request.Create.Ideal? = nil,
+        interacPresent: [String: String]? = nil,
+        kakaoPay: [String: String]? = nil,
+        klarna: StripeContracts6.PaymentMethods.Request.Create.Klarna? = nil,
+        konbini: [String: String]? = nil,
+        krCard: [String: String]? = nil,
+        link: [String: String]? = nil,
+        mbWay: [String: String]? = nil,
+        metadata: [String: String]? = nil,
+        mobilepay: [String: String]? = nil,
+        multibanco: [String: String]? = nil,
+        naverPay: StripeContracts6.PaymentMethods.Request.Create.NaverPay? = nil,
+        nzBankAccount: StripeContracts6.PaymentMethods.Request.Create.NzBankAccount? = nil,
+        oxxo: [String: String]? = nil,
+        p24: StripeContracts6.PaymentMethods.Request.Create.P24? = nil,
+        payByBank: [String: String]? = nil,
+        payco: [String: String]? = nil,
+        paymentMethod: String? = nil,
+        paynow: [String: String]? = nil,
+        paypal: [String: String]? = nil,
+        paypay: [String: String]? = nil,
+        payto: StripeContracts6.PaymentMethods.Request.Create.Payto? = nil,
+        pix: [String: String]? = nil,
+        promptpay: [String: String]? = nil,
+        radarOptions: StripeContracts6.PaymentMethods.Request.Create.RadarOptions? = nil,
+        revolutPay: [String: String]? = nil,
+        samsungPay: [String: String]? = nil,
+        satispay: [String: String]? = nil,
+        scalapay: [String: String]? = nil,
+        sepaDebit: StripeContracts6.PaymentMethods.Request.Create.SepaDebit? = nil,
+        sequra: [String: String]? = nil,
+        sofort: StripeContracts6.PaymentMethods.Request.Create.Sofort? = nil,
+        sunbit: [String: String]? = nil,
+        swish: [String: String]? = nil,
+        twint: [String: String]? = nil,
+        type: StripeContracts6.PaymentMethods.Request.Create.TypeValue? = nil,
+        upi: StripeContracts6.PaymentMethods.Request.Create.Upi? = nil,
+        usBankAccount: StripeContracts6.PaymentMethods.Request.Create.UsBankAccount? = nil,
+        wechatPay: [String: String]? = nil,
+        wero: [String: String]? = nil,
+        zip: [String: String]? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(Stripe.Failure) -> Stripe.PaymentMethod {
+        try await self.contract.paymentMethods.create(
+            StripeContracts6.PaymentMethods.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            StripeContracts6.PaymentMethods.Request.Create(
+                acssDebit: acssDebit,
+                affirm: affirm,
+                afterpayClearpay: afterpayClearpay,
+                alipay: alipay,
+                allowRedisplay: allowRedisplay,
+                alma: alma,
+                amazonPay: amazonPay,
+                auBecsDebit: auBecsDebit,
+                bacsDebit: bacsDebit,
+                bancontact: bancontact,
+                billie: billie,
+                billingDetails: billingDetails,
+                bizum: bizum,
+                blik: blik,
+                boleto: boleto,
+                card: card,
+                cashapp: cashapp,
+                crypto: crypto,
+                custom: custom,
+                customer: customer,
+                customerBalance: customerBalance,
+                eps: eps,
+                expand: expand,
+                fpx: fpx,
+                giropay: giropay,
+                grabpay: grabpay,
+                ideal: ideal,
+                interacPresent: interacPresent,
+                kakaoPay: kakaoPay,
+                klarna: klarna,
+                konbini: konbini,
+                krCard: krCard,
+                link: link,
+                mbWay: mbWay,
+                metadata: metadata,
+                mobilepay: mobilepay,
+                multibanco: multibanco,
+                naverPay: naverPay,
+                nzBankAccount: nzBankAccount,
+                oxxo: oxxo,
+                p24: p24,
+                payByBank: payByBank,
+                payco: payco,
+                paymentMethod: paymentMethod,
+                paynow: paynow,
+                paypal: paypal,
+                paypay: paypay,
+                payto: payto,
+                pix: pix,
+                promptpay: promptpay,
+                radarOptions: radarOptions,
+                revolutPay: revolutPay,
+                samsungPay: samsungPay,
+                satispay: satispay,
+                scalapay: scalapay,
+                sepaDebit: sepaDebit,
+                sequra: sequra,
+                sofort: sofort,
+                sunbit: sunbit,
+                swish: swish,
+                twint: twint,
+                type: type,
+                upi: upi,
+                usBankAccount: usBankAccount,
+                wechatPay: wechatPay,
+                wero: wero,
+                zip: zip
+            )
+        )
+    }
+}

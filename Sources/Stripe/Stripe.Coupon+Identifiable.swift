@@ -1,0 +1,1 @@
+extension Stripe.Coupon: Identifiable {}

@@ -12,6 +12,7 @@
     import PostgreSQL_SQL
     import PostgreSQL_Test_Support
     import Stripe
+    import Stripe_Test_Support
     import Stripe_Traffic
     import Testing
     import Traffic
@@ -20,6 +21,10 @@
     private let day = 1_793_491_200
 
     private let early = "cs_live_early"
+
+    private func sourced(_ charge: String, refunded: Bool = false) -> String {
+        Stripe.Example.text("{\"id\":\"\(charge)\",\"object\":\"charge\",\"refunded\":\(refunded),\"disputed\":false}", of: .charge)
+    }
 
     private func session(
         _ id: String,
@@ -36,12 +41,13 @@
         let metadata = app.map { "{\"app\":\"\($0)\"}" } ?? "{}"
         let intent =
             paid == "paid"
-            ? "{\"id\":\"pi_\(id)\",\"latest_charge\":{\"id\":\"ch_\(id)\",\"refunded\":\(refunded),\"disputed\":false}}" : "null"
-        return """
+            ? Stripe.Example.text("{\"id\":\"pi_\(id)\",\"latest_charge\":\(sourced("ch_\(id)", refunded: refunded))}", of: .paymentIntent) : "null"
+        let text = """
             {"id":"\(id)","created":\(day + 3600),"livemode":\(live),"mode":"payment","status":"\(status)","payment_status":"\(paid)",\
             "client_reference_id":\(reference),"amount_total":1900,"currency":"\(currency)","metadata":\(metadata),\
             "payment_link":"\(link)","payment_intent":\(intent)}
             """
+        return Stripe.Example.text(text, of: .checkoutSession)
     }
 
     private func booking(
@@ -53,14 +59,15 @@
         currency: String = "eur",
         after seconds: Int = 7200
     ) -> String {
-        """
-        {"id":"\(id)","created":\(day + seconds),"type":"\(type)","currency":"\(currency)","amount":\(net),"fee":0,"net":\(net),\
-        "source":\(source),"description":\(description)}
-        """
+        let text = """
+            {"id":"\(id)","created":\(day + seconds),"type":"\(type)","currency":"\(currency)","amount":\(net),"fee":0,"net":\(net),\
+            "source":\(source),"description":\(description)}
+            """
+        return Stripe.Example.text(text, of: .balanceTransaction)
     }
 
     private func charge(_ session: String, _ net: Int, type: String = "charge") -> String {
-        booking("txn_\(session)", type, net, source: "{\"id\":\"ch_\(session)\",\"object\":\"charge\",\"refunded\":false,\"disputed\":false}")
+        booking("txn_\(session)", type, net, source: sourced("ch_\(session)"))
     }
 
     private func refund(_ session: String, _ net: Int, id: String = "1", after seconds: Int = 7200) -> String {
@@ -68,13 +75,13 @@
             "txn_re_\(session)_\(id)",
             "refund",
             net,
-            source: "{\"id\":\"re_\(session)_\(id)\",\"object\":\"refund\",\"charge\":\"ch_\(session)\"}",
+            source: Stripe.Example.text("{\"id\":\"re_\(session)_\(id)\",\"object\":\"refund\",\"charge\":\"ch_\(session)\"}", of: .refund),
             after: seconds
         )
     }
 
     private func page(_ data: [String], more: Bool = false) -> String {
-        "{\"object\":\"list\",\"has_more\":\(more),\"data\":[\(data.joined(separator: ","))]}"
+        "{\"object\":\"list\",\"url\":\"/v1\",\"has_more\":\(more),\"data\":[\(data.joined(separator: ","))]}"
     }
 
     private let sessions: [String: String] = [
@@ -135,7 +142,7 @@
             Stripe.Sales(
                 of: product,
                 link: "plink_notes",
-                tests: [.init(early), "cs_kept"],
+                tests: [early, "cs_kept"],
                 limit: limit,
                 key: key,
                 over: network(sessions: sessions, bookings: bookings)
@@ -198,7 +205,7 @@
                 "txn_dp",
                 "adjustment",
                 -1500,
-                source: "{\"id\":\"dp_1\",\"object\":\"dispute\",\"charge\":\"ch_cs_1\"}",
+                source: Stripe.Example.text("{\"id\":\"dp_1\",\"object\":\"dispute\",\"charge\":\"ch_cs_1\"}", of: .dispute),
                 after: 9000
             )
             let bookings = [dispute, refund("cs_1", -500, after: 8000), charge("cs_1", 1800)]
@@ -225,7 +232,7 @@
 
         @Test
         func `amounts are read in Stripe's units, which differ from ISO 4217 in three currencies`() async throws {
-            func charged(_ session: String) -> String { "{\"id\":\"ch_\(session)\",\"object\":\"charge\",\"refunded\":false,\"disputed\":false}" }
+            func charged(_ session: String) -> String { sourced("ch_\(session)") }
             let bookings = [
                 booking("txn_1", "charge", 500, source: charged("cs_1"), currency: "isk"),
                 booking("txn_2", "charge", 5, source: charged("cs_2"), currency: "mga", after: 7300),
@@ -246,7 +253,7 @@
 
         @Test
         func `a booking in a currency without minor units has no amount, and is noted`() async throws {
-            let charged = "{\"id\":\"ch_cs_1\",\"object\":\"charge\",\"refunded\":false,\"disputed\":false}"
+            let charged = sourced("ch_cs_1")
             let bookings = [booking("txn_1", "charge", 500, source: charged, currency: "xau")]
             let ledger = try await #require(sales(["": page([session("cs_1", "x")])], bookings: bookings)).ledger()
 
@@ -263,7 +270,7 @@
 
         @Test
         func `the revenue view equals the ledger, and a second rebuild replaces the first`() async throws {
-            let counts = try Traffic.Database(database, zone: #require(Traffic.Zone("Europe/Amsterdam")))
+            let counts = Traffic.Database(try database, zone: try #require(Traffic.Zone("Europe/Amsterdam")))
             try await counts.migrate()
             let ledger = try await #require(sales(bookings: bookings)).ledger()
             try await counts.rebuild(product, from: ledger, lock: "shared")
@@ -275,7 +282,7 @@
                 WHERE channel IS NULL OR channel IN ('swift-forums', 'test-flow') ORDER BY channel NULLS FIRST
                 """
             #expect(
-                try await rows(stats, on: database) == [
+                try await rows(stats, on: try database) == [
                     "all|9|1|5|1|2026-11-01", "swift-forums|page|4|1|2|1|2026-11-01", "test-flow|test|1|0|0|1|2026-11-01",
                 ]
             )
@@ -283,20 +290,20 @@
                 SELECT concat_ws('|', coalesce(channel, 'all'), currency, net_cents) FROM revenue
                 WHERE channel IS NULL OR channel IN ('swift-forums', 'test-flow', 'stripe') ORDER BY channel NULLS FIRST
                 """
-            #expect(try await rows(revenue, on: database) == ["all|eur|8300", "swift-forums|eur|3300", "test-flow|eur|-100"])
+            #expect(try await rows(revenue, on: try database) == ["all|eur|8300", "swift-forums|eur|3300", "test-flow|eur|-100"])
         }
 
         @Test
         func `another product's sale shares the fees, so the run is recorded as not reconciled until it is gone`() async throws {
-            let counts = try Traffic.Database(database, zone: #require(Traffic.Zone("Europe/Amsterdam")))
+            let counts = Traffic.Database(try database, zone: try #require(Traffic.Zone("Europe/Amsterdam")))
             try await counts.migrate()
             let sync: ISO.`9075`.`2`.Fragment = "SELECT concat_ws('|', product, reconciled, note) FROM sync"
 
             try await counts.rebuild(product, from: #require(sales(bookings: bookings + [charge("cs_10", 2700)])).ledger())
-            #expect(try await rows(sync, on: database) == ["notes|f|1 other charges share the Managed Payments fees"])
+            #expect(try await rows(sync, on: try database) == ["notes|f|1 other charges share the Managed Payments fees"])
 
             try await counts.rebuild(product, from: #require(sales(bookings: bookings)).ledger())
-            #expect(try await rows(sync, on: database) == ["notes|t|"])
+            #expect(try await rows(sync, on: try database) == ["notes|t|"])
         }
     }
 #endif

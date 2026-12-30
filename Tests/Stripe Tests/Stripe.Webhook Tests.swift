@@ -18,7 +18,7 @@ extension Stripe.Webhook {
 extension Stripe.Webhook.Test.Integration {
     static let secret = "whsec_invented"
 
-    static let payload = #"{"id":"evt_1","type":"checkout.session.completed","created":1765400000,"livemode":false,"data":{"object":{}}}"#
+    static let payload = #"{"id":"evt_1","object":"event","type":"checkout.session.completed","created":1765400000,"livemode":false,"pending_webhooks":1,"data":{"object":{}}}"#
 
     static func served(into events: Interface.Recording<Stripe.Event>) -> Stripe.Webhook {
         Stripe.Webhook(deliver: { delivery throws(Stripe.Failure) in
@@ -26,7 +26,7 @@ extension Stripe.Webhook.Test.Integration {
                 let event = try delivery.event(secret: secret, at: 1_765_400_010)
                 events.record(event)
             } catch {
-                throw .refused(Stripe.Error(type: "invalid_request_error", message: "signature"), .badRequest)
+                throw .refused(.init(type: .invalidRequestError, message: "signature"), .badRequest)
             }
         })
     }
@@ -40,7 +40,7 @@ extension Stripe.Webhook.Test.Integration {
         #expect(request.target.reference == "/webhook")
         #expect(request.headers[Stripe.Webhook.Signature.field].first?.text == signature.description)
         #expect(await HTTP.answer(request, with: Self.served(into: events)).status == .noContent)
-        #expect(events.calls == [Stripe.Event(id: "evt_1", type: "checkout.session.completed", created: 1_765_400_000, livemode: .test)])
+        #expect(events.calls == [try Stripe.Event(Array(Self.payload.utf8))])
     }
 
     @Test(.timeLimit(.minutes(1)))

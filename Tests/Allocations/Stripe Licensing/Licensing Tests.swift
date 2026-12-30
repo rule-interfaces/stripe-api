@@ -14,12 +14,12 @@
 
         static let held = Stripe.API.holding([])
         static let purchases = Licensing.Shop.Purchases.stripe(held, secret: "whsec_invented")
-        static let company = Stripe.Checkout.Session.Create.Field(key: "company", label: .init(type: .custom, custom: "Company"), type: .text)
+        static let company = Stripe.API.Checkout.Sessions.Request.Create.CustomFields(key: "company", label: .init(custom: "Company"), type: .text)
 
         @Test
-        func `Licensing.Checkout.stripe(key:secret:over:taxCode:company:billingAddress:managedPayments:version:tolerance:) makes the checkout of an account`() {
+        func `Licensing.Checkout.stripe(key:secret:over:taxCode:company:billingAddress:managedPayments:tolerance:) makes the checkout of an account`() {
             // CEILING: the checkout keeps the whole Stripe.API over its client: one closure per call of the API, and the key and version fields, whose key text is too long to be kept inline.
-            Self.record("Licensing.Checkout.stripe(key:secret:over:taxCode:company:billingAddress:managedPayments:version:tolerance:)", expected: 78) {
+            Self.record("Licensing.Checkout.stripe(key:secret:over:taxCode:company:billingAddress:managedPayments:tolerance:)", expected: 78) {
                 Benchmark.consume(
                     Licensing.Checkout.stripe(
                         key: "sk_test_invented",
@@ -63,17 +63,17 @@
         }
 
         @Test
-        func `Licensing.Shop.Purchases.stripe(key:secret:over:version:tolerance:) makes the purchases of an account`() {
+        func `Licensing.Shop.Purchases.stripe(key:secret:over:tolerance:) makes the purchases of an account`() {
             // CEILING: the Stripe.API over the client (one closure per call of the API, and the key and version fields) and the seven closures of the purchases.
-            Self.record("Licensing.Shop.Purchases.stripe(key:secret:over:version:tolerance:)", expected: 81) {
+            Self.record("Licensing.Shop.Purchases.stripe(key:secret:over:tolerance:)", expected: 81) {
                 Benchmark.consume(Licensing.Shop.Purchases.stripe(key: "sk_test_invented", secret: "whsec_invented", over: Self.network))
             }
         }
 
         @Test
-        func `Licensing.Meter.stripe(key:secret:over:billingAddress:managedPayments:version:) makes the meter of an account`() {
+        func `Licensing.Meter.stripe(key:secret:over:billingAddress:managedPayments:) makes the meter of an account`() {
             // CEILING: the meter keeps the whole Stripe.API over its client: one closure per call of the API, and the key and version fields, whose key text is too long to be kept inline.
-            Self.record("Licensing.Meter.stripe(key:secret:over:billingAddress:managedPayments:version:)", expected: 78) {
+            Self.record("Licensing.Meter.stripe(key:secret:over:billingAddress:managedPayments:)", expected: 78) {
                 Benchmark.consume(
                     Licensing.Meter.stripe(key: "sk_test_invented", secret: "whsec_invented", over: Self.network, billingAddress: .auto, managedPayments: .init(enabled: true))
                 )
@@ -81,9 +81,9 @@
         }
 
         @Test
-        func `Licensing.Payouts.stripe(key:over:version:) makes the payouts of an account`() {
+        func `Licensing.Payouts.stripe(key:over:) makes the payouts of an account`() {
             // CEILING: the payouts keep the whole Stripe.API over its client: one closure per call of the API, and the key and version fields, whose key text is too long to be kept inline.
-            Self.record("Licensing.Payouts.stripe(key:over:version:)", expected: 78) {
+            Self.record("Licensing.Payouts.stripe(key:over:)", expected: 78) {
                 Benchmark.consume(Licensing.Payouts.stripe(key: "sk_test_invented", over: Self.network))
             }
         }

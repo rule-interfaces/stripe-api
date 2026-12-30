@@ -11,6 +11,7 @@
     import SQLite
     import SQLite_SQL
     import Stripe
+    import Stripe_Test_Support
     import Testing
     import Time
 
@@ -39,7 +40,7 @@
                     secret: secret,
                     over: stripe,
                     taxCode: "txcd_10202003",
-                    company: .init(key: "company", label: .init(type: .custom, custom: "Company (legal entity)"), type: .text),
+                    company: .init(key: "company", label: .init(custom: "Company (legal entity)"), type: .text),
                     billingAddress: .required,
                     managedPayments: .init(enabled: true)
                 ),
@@ -49,7 +50,7 @@
         }
 
         static func delivery(_ body: String, at moment: Int64 = 1_800_000_000, signedWith secret: String = secret) -> Licensing.Checkout.Delivery {
-            let bytes = Array(body.utf8)
+            let bytes = Array(Stripe.Example.event(body).utf8)
             return .init(body: bytes, signature: Stripe.Webhook.Signature(of: bytes, stamp: String(moment), secret: secret).description, moment: Self.at(moment))
         }
 
@@ -58,7 +59,7 @@
             {"id":"evt_1","type":"checkout.session.completed","created":1800000000,"livemode":false,"data":{"object":{"id":"\(id)","created":1800000000,"mode":"payment","livemode":false,"payment_status":"\(status)",\
             "amount_total":605000,"currency":"eur","subscription":\(subscription.map { "\"\($0)\"" } ?? "null"),\
             "customer_details":{"email":"buyer@example.com","name":"A. Buyer"},\
-            "custom_fields":[{"key":"company","text":{"value":"Example B.V."}}],\
+            "custom_fields":[{"key":"company","label":{"type":"custom","custom":"Company"},"type":"text","text":{"value":"Example B.V."}}],\
             "metadata":{"sale":"\(sale)","plan":"small","term":"\(subscription == nil ? "once" : "yearly")"}}}}
             """
         }
@@ -153,13 +154,24 @@
             #expect(try await sale.grants.grant(payment: "cs_test_once0001")?.ended == nil)
         }
 
+        static func charge(fee: Int) -> String {
+            let transaction = Stripe.Example.text(
+                #"{"id":"txn_1","type":"charge","amount":605000,"fee":\#(fee),"net":\#(605000 - fee),"currency":"eur","created":1800000000}"#,
+                of: .balanceTransaction
+            )
+            return Stripe.Example.text(#"{"id":"ch_1","refunded":false,"disputed":false,"currency":"eur","balance_transaction":\#(transaction)}"#, of: .charge)
+        }
+
         static func settled(fee: Int) -> HTTP.Client {
             .answered { request in
                 let asked = request.target.reference ?? ""
                 let body =
                     asked.contains("/v1/invoices/")
-                    ? #"{"id":"in_1","amount_paid":605000,"currency":"eur","payments":{"data":[{"status":"paid","payment":{"type":"payment_intent","payment_intent":"pi_1"}}]}}"#
-                    : #"{"id":"pi_1","latest_charge":{"id":"ch_1","refunded":false,"disputed":false,"currency":"eur","balance_transaction":{"id":"txn_1","type":"charge","amount":605000,"fee":\#(fee),"net":\#(605000 - fee),"currency":"eur","created":1800000000}}}"#
+                    ? Stripe.Example.text(
+                        #"{"id":"in_1","amount_paid":605000,"currency":"eur","payments":{"object":"list","data":[{"object":"invoice_payment","status":"paid","payment":{"type":"payment_intent","payment_intent":"pi_1"}}]}}"#,
+                        of: .invoice
+                    )
+                    : Stripe.Example.text(#"{"id":"pi_1","latest_charge":\#(charge(fee: fee))}"#, of: .paymentIntent)
                 return .init(status: .ok, headers: [], content: [Byte](utf8: body))
             }
         }
@@ -210,7 +222,12 @@
                 return .init(
                     status: .ok,
                     headers: [],
-                    content: [Byte](utf8: #"{"id":"cs_test_1","created":1800000000,"livemode":false,"mode":"subscription","status":"open","url":"https://checkout.stripe.com/c/pay/cs_test_1"}"#)
+                    content: [Byte](
+                        utf8: Stripe.Example.text(
+                            #"{"id":"cs_test_1","created":1800000000,"livemode":false,"mode":"subscription","status":"open","url":"https://checkout.stripe.com/c/pay/cs_test_1"}"#,
+                            of: .checkoutSession
+                        )
+                    )
                 )
             }
             let sale = try await Self.sale(letters: Letters(), stripe: stripe)
@@ -250,7 +267,11 @@
                 return .init(
                     status: .ok,
                     headers: [],
-                    content: [Byte](utf8: #"{"id":"bps_1","created":1800000000,"livemode":false,"mode":"payment","url":"https://billing.stripe.com/p/session/test_1"}"#)
+                    content: [Byte](
+                        utf8: request.target.reference?.contains("billing_portal") == true
+                            ? Stripe.Example.text(#"{"id":"bps_1","configuration":"bpc_1","url":"https://billing.stripe.com/p/session/test_1"}"#, of: .billingPortalSession)
+                            : Stripe.Example.text(#"{"id":"cs_test_1","mode":"payment","url":"https://checkout.stripe.com/c/pay/cs_test_1"}"#, of: .checkoutSession)
+                    )
                 )
             }
             let sale = try await Self.sale(letters: Letters(), stripe: stripe)
@@ -363,7 +384,7 @@
             let sale = try await Self.sale(letters: .init(), stripe: Self.settled(fee: 0))
             let unnamed = Self.completed()
                 .replacing(#","name":"A. Buyer""#, with: "")
-                .replacing(#""custom_fields":[{"key":"company","text":{"value":"Example B.V."}}],"#, with: "")
+                .replacing(#""custom_fields":[{"key":"company","label":{"type":"custom","custom":"Company"},"type":"text","text":{"value":"Example B.V."}}],"#, with: "")
             guard case .granted(let grant) = try await sale.receive(Self.delivery(unnamed)) else {
                 Issue.record("no licence")
                 return
@@ -372,7 +393,7 @@
 
             let invoice = """
                 {"id":"evt_2","type":"invoice.paid","created":1800000000,"livemode":false,"data":{"object":{"id":"in_1","amount_paid":605000,"currency":"eur",\
-                "subscription":"sub_1","parent":{"subscription_details":{"metadata":{"sale":"licensing-grant"}}}}}}
+                "subscription":"sub_1","subscription_details":{"metadata":{"sale":"licensing-grant"}}}}}
                 """
             #expect(try await sale.receive(Self.delivery(invoice)) == .received(true))
         }

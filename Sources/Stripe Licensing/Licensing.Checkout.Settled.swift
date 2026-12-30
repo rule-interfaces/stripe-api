@@ -7,17 +7,17 @@
         init(_ reference: Reference, asking stripe: Stripe.API) async throws(Licensing.Checkout.Failure) {
             switch reference {
             case .intent(let id):
-                self = try await Self(intent: .init(id), asking: stripe)
+                self = try await Self(intent: id, asking: stripe)
 
             case .invoice(let id):
                 let invoice: Stripe.Invoice
                 do throws(Stripe.Failure) {
-                    invoice = try await stripe.invoices.retrieve(id: .init(id), expand: [.payments])
+                    invoice = try await Stripe.Path(stripe).invoice(id).get(expand: ["payments"])
                 } catch {
                     throw Licensing.Checkout.Failure(error)
                 }
                 guard let payments = invoice.payments else { throw .malformed }
-                guard let intent = payments.data.first(where: { $0.status == "paid" && $0.payment?.intent != nil })?.payment?.intent else {
+                guard let intent = payments.data.first(where: { $0.status == "paid" && $0.payment.paymentIntent != nil })?.payment.paymentIntent?.id else {
                     self.init(intent: nil, fee: .zero)
                     return
                 }
@@ -25,10 +25,10 @@
             }
         }
 
-        private init(intent id: Stripe.Identifier<Stripe.Payment.Intent>, asking stripe: Stripe.API) async throws(Licensing.Checkout.Failure) {
-            let intent: Stripe.Payment.Intent
+        private init(intent id: Swift.String, asking stripe: Stripe.API) async throws(Licensing.Checkout.Failure) {
+            let intent: Stripe.PaymentIntent
             do throws(Stripe.Failure) {
-                intent = try await stripe.payment.intents.retrieve(id: id, expand: [.balance])
+                intent = try await Stripe.Path(stripe).paymentIntent(id).get(expand: ["latest_charge.balance_transaction"])
             } catch {
                 throw Licensing.Checkout.Failure(error)
             }
@@ -39,7 +39,7 @@
             if transaction.currency != charge.currency, let rate = transaction.exchangeRate, rate > 0 {
                 fee = Int64((Double(fee) / rate).rounded())
             }
-            self.init(intent: id.description, fee: Cardinal(UInt(clamping: fee)))
+            self.init(intent: id, fee: Cardinal(UInt(clamping: fee)))
         }
     }
 #endif
