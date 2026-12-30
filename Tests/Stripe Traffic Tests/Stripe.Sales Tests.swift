@@ -160,7 +160,7 @@
 
     @Suite(.postgreSQL())
     struct `Stripe.Sales Tests` {
-        private var database: PostgreSQL.Database { PostgreSQL.Test.Database.database }
+        private var database: PostgreSQL.Database { get throws(PostgreSQL.Error) { try PostgreSQL.Test.Database.database } }
 
         @Test
         func `only a live key counts sales`() {
@@ -263,7 +263,7 @@
 
         @Test
         func `the revenue view equals the ledger, and a second rebuild replaces the first`() async throws {
-            let counts = Traffic.Database(database, zone: try #require(Traffic.Zone("Europe/Amsterdam")))
+            let counts = try Traffic.Database(database, zone: #require(Traffic.Zone("Europe/Amsterdam")))
             try await counts.migrate()
             let ledger = try await #require(sales(bookings: bookings)).ledger()
             try await counts.rebuild(product, from: ledger, lock: "shared")
@@ -288,7 +288,7 @@
 
         @Test
         func `another product's sale shares the fees, so the run is recorded as not reconciled until it is gone`() async throws {
-            let counts = Traffic.Database(database, zone: try #require(Traffic.Zone("Europe/Amsterdam")))
+            let counts = try Traffic.Database(database, zone: #require(Traffic.Zone("Europe/Amsterdam")))
             try await counts.migrate()
             let sync: ISO.`9075`.`2`.Fragment = "SELECT concat_ws('|', product, reconciled, note) FROM sync"
 
