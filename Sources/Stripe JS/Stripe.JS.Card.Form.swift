@@ -43,4 +43,7 @@
             HTML.script { Stripe.JS.Card.Script.source }
         }
     }
+
+    extension Stripe.JS.Card.Form: Swift.Equatable where Fields: Swift.Equatable {}
+    extension Stripe.JS.Card.Form: Swift.Hashable where Fields: Swift.Hashable {}
 #endif

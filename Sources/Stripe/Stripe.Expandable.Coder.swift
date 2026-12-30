@@ -23,3 +23,6 @@ extension Stripe.Expandable.Coder: JSON.Coding {
         }
     }
 }
+
+extension Stripe.Expandable.Coder: Swift.Equatable where Object: Swift.Equatable {}
+extension Stripe.Expandable.Coder: Swift.Hashable where Object: Swift.Hashable {}
