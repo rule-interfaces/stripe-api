@@ -123,7 +123,7 @@ extension StripeContracts5.LinkedAccounts.Request {
 }
 
 extension StripeContracts5.LinkedAccounts.Request {
-    public struct DisconnectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DisconnectHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -144,7 +144,7 @@ extension StripeContracts5.LinkedAccounts.Request {
 }
 
 extension StripeContracts5.LinkedAccounts.Request {
-    public struct RefreshHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RefreshHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

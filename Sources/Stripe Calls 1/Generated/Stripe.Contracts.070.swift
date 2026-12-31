@@ -1,5 +1,4 @@
 public import Stripe_Contracts_4
-public import Stripe_Types
 
 extension Stripe.Path {
     public struct Events: Sendable {

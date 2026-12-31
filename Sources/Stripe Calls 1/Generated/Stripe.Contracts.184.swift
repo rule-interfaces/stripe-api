@@ -1,5 +1,4 @@
 public import Stripe_Contracts_8
-public import Stripe_Types
 public import Stripe_Types_7
 
 extension Stripe.Path {

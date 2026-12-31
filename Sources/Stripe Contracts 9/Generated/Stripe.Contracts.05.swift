@@ -134,7 +134,7 @@ extension StripeContracts9.TestHelpers.Issuing.Authorizations {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -206,7 +206,7 @@ extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
-    public struct CaptureHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CaptureHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -238,7 +238,7 @@ extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
-    public struct ExpireHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ExpireHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -259,7 +259,7 @@ extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
-    public struct FinalizeAmountHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FinalizeAmountHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -291,7 +291,7 @@ extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
-    public struct IncrementHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct IncrementHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -316,7 +316,7 @@ extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.Authorizations.Request {
-    public struct ReverseHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReverseHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

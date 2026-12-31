@@ -1,6 +1,5 @@
 public import Stripe_Calls_1
 public import Stripe_Contracts_5
-public import Stripe_Types
 
 extension Stripe.Path.LinkedAccount {
     public struct Owners: Sendable {

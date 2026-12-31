@@ -130,7 +130,7 @@ extension StripeContracts6.Products.Request {
 }
 
 extension StripeContracts6.Products.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -209,7 +209,7 @@ extension StripeContracts6.Products.Request {
 }
 
 extension StripeContracts6.Products.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

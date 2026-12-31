@@ -48,7 +48,7 @@ extension StripeContracts9.TestHelpers.Customers {
 }
 
 extension StripeContracts9.TestHelpers.Customers.Request {
-    public struct FundCashBalanceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FundCashBalanceHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

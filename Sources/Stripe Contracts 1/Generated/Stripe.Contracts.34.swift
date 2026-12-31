@@ -108,7 +108,7 @@ extension StripeContracts1.V2.MoneyManagement.Transactions.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.Transactions.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -121,9 +121,9 @@ extension StripeContracts1.V2.MoneyManagement.Transactions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var description: String?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
 
-        public init(description: String? = nil, metadata: [String: String]? = nil) {
+        public init(description: String? = nil, metadata: [String: String?]? = nil) {
             self.description = description
             self.metadata = metadata
         }
@@ -131,7 +131,7 @@ extension StripeContracts1.V2.MoneyManagement.Transactions.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.Transactions.Request {
-    public struct RefreshRegulatoryReceiptHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RefreshRegulatoryReceiptHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

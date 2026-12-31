@@ -1,6 +1,5 @@
 public import Stripe_Calls_1
 import Stripe_Contracts_9
-public import Stripe_Types
 
 extension Stripe.Path.Treasury {
     public struct CreditReversal: Sendable {

@@ -1,7 +1,6 @@
 public import Stripe_Calls_1
 import Stripe_Contracts_1
 import Stripe_Contracts_11
-public import Stripe_Types
 public import Stripe_Types_4
 
 extension Stripe.Path.V2.MoneyManagement {
@@ -18,7 +17,7 @@ extension Stripe.Path.V2.MoneyManagement {
 extension Stripe.Path.V2.MoneyManagement.Transaction {
     public func get() async throws(Stripe.Failure) -> Stripe.V2MoneyManagementTransaction { try await self.contract.v2.moneyManagement.transactions.get(id: self.id) }
 
-    public func update(description: String? = nil, metadata: [String: String]? = nil, idempotencyKey: String? = nil) async throws(Stripe.Failure) -> Stripe.V2MoneyManagementTransaction {
+    public func update(description: String? = nil, metadata: [String: String?]? = nil, idempotencyKey: String? = nil) async throws(Stripe.Failure) -> Stripe.V2MoneyManagementTransaction {
         try await self.contract.v2.moneyManagement.transactions.update(
             id: self.id,
             StripeContracts1.V2.MoneyManagement.Transactions.Request.UpdateHeaders(idempotencyKey: idempotencyKey),

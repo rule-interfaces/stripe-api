@@ -130,7 +130,7 @@ extension StripeContracts2.Billing.Meters.Request {
 }
 
 extension StripeContracts2.Billing.Meters.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -182,7 +182,7 @@ extension StripeContracts2.Billing.Meters.Request {
 }
 
 extension StripeContracts2.Billing.Meters.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -205,7 +205,7 @@ extension StripeContracts2.Billing.Meters.Request {
 }
 
 extension StripeContracts2.Billing.Meters.Request {
-    public struct DeactivateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeactivateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -226,7 +226,7 @@ extension StripeContracts2.Billing.Meters.Request {
 }
 
 extension StripeContracts2.Billing.Meters.Request {
-    public struct ReactivateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReactivateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

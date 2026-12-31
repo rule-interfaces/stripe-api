@@ -1,7 +1,6 @@
 public import Stripe_Calls_1
 public import Stripe_Contracts_1
 import Stripe_Contracts_11
-public import Stripe_Types
 public import Stripe_Types_4
 
 extension Stripe.Path.V2.Core.Account {
@@ -30,7 +29,7 @@ extension Stripe.Path.V2.Core.Account.Person {
         givenName: String? = nil,
         idNumbers: [StripeContracts1.V2.Core.Accounts.Persons.Request.Update.IdNumbers]? = nil,
         legalGender: StripeContracts1.V2.Core.Accounts.Persons.Request.Update.LegalGender? = nil,
-        metadata: [String: String]? = nil,
+        metadata: [String: String?]? = nil,
         nationalities: [String]? = nil,
         personToken: String? = nil,
         phone: String? = nil,

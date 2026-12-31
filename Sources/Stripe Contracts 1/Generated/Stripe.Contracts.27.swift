@@ -87,7 +87,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutMethods.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutMethods.Request {
-    public struct ArchiveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ArchiveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -97,7 +97,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutMethods.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutMethods.Request {
-    public struct UnarchiveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnarchiveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

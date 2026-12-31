@@ -1,5 +1,4 @@
 public import Stripe_Contracts_6
-public import Stripe_Types
 
 extension Stripe.Path {
     public struct Quotes: Sendable {

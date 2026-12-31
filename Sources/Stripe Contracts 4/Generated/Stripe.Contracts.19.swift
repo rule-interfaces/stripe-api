@@ -150,7 +150,7 @@ extension StripeContracts4.Identity.VerificationSessions.Request {
 }
 
 extension StripeContracts4.Identity.VerificationSessions.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -214,7 +214,7 @@ extension StripeContracts4.Identity.VerificationSessions.Request {
 }
 
 extension StripeContracts4.Identity.VerificationSessions.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -249,7 +249,7 @@ extension StripeContracts4.Identity.VerificationSessions.Request {
 }
 
 extension StripeContracts4.Identity.VerificationSessions.Request {
-    public struct CancelHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CancelHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -270,7 +270,7 @@ extension StripeContracts4.Identity.VerificationSessions.Request {
 }
 
 extension StripeContracts4.Identity.VerificationSessions.Request {
-    public struct RedactHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RedactHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

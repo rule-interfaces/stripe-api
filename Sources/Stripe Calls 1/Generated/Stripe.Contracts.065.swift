@@ -1,5 +1,4 @@
 public import Stripe_Contracts_4
-public import Stripe_Types
 public import Stripe_Types_1
 
 extension Stripe.Path.Entitlements {

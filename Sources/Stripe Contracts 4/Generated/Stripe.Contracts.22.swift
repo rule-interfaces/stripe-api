@@ -121,7 +121,7 @@ extension StripeContracts4.InvoiceRenderingTemplates.Request {
 }
 
 extension StripeContracts4.InvoiceRenderingTemplates.Request {
-    public struct ArchiveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ArchiveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -142,7 +142,7 @@ extension StripeContracts4.InvoiceRenderingTemplates.Request {
 }
 
 extension StripeContracts4.InvoiceRenderingTemplates.Request {
-    public struct UnarchiveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnarchiveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

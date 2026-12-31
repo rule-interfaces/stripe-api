@@ -93,7 +93,7 @@ extension StripeContracts1.V2.MoneyManagement.FinancialAccounts.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.FinancialAccounts.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -106,9 +106,9 @@ extension StripeContracts1.V2.MoneyManagement.FinancialAccounts.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var displayName: String?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
 
-        public init(displayName: String? = nil, metadata: [String: String]? = nil) {
+        public init(displayName: String? = nil, metadata: [String: String?]? = nil) {
             self.displayName = displayName
             self.metadata = metadata
         }

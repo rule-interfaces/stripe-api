@@ -2,7 +2,6 @@ public import Coder
 public import ISO_4217
 public import Stripe_Calls_1
 public import Stripe_Contracts_3
-public import Stripe_Types
 public import Stripe_Types_1
 public import Stripe_Types_6
 public import Stripe_Types_7

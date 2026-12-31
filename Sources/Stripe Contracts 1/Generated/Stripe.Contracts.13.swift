@@ -70,7 +70,7 @@ extension StripeContracts1.V2.Core.ClaimableSandboxes {
 }
 
 extension StripeContracts1.V2.Core.ClaimableSandboxes.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -113,7 +113,7 @@ extension StripeContracts1.V2.Core.ClaimableSandboxes.Request {
 }
 
 extension StripeContracts1.V2.Core.ClaimableSandboxes.Request {
-    public struct RenewOnboardingLinkHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RenewOnboardingLinkHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

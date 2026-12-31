@@ -3,7 +3,6 @@ public import IETF_RFC_3339
 public import Stripe_Calls_1
 public import Stripe_Contracts_1
 import Stripe_Contracts_11
-public import Stripe_Types
 public import Stripe_Types_2
 
 extension Stripe.Path.V2.Commerce.ProductCatalog {

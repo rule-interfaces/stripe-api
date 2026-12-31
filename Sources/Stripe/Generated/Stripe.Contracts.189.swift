@@ -1,6 +1,5 @@
 public import Stripe_Calls_1
 public import Stripe_Contracts_7
-public import Stripe_Types
 
 extension Stripe.Path.Source {
     public struct SourceTransactions: Sendable {

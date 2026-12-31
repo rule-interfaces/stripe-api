@@ -1,5 +1,4 @@
 public import Stripe_Contracts_7
-public import Stripe_Types
 public import Stripe_Types_5
 
 extension Stripe.Path.Reporting {

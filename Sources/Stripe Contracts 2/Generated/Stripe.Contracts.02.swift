@@ -38,7 +38,7 @@ extension StripeContracts2.AccountLinks {
 }
 
 extension StripeContracts2.AccountLinks.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

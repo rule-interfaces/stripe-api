@@ -61,7 +61,7 @@ extension StripeContracts1.V2.Core.Accounts.PersonTokens {
 }
 
 extension StripeContracts1.V2.Core.Accounts.PersonTokens.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -83,7 +83,7 @@ extension StripeContracts1.V2.Core.Accounts.PersonTokens.Request {
         public var givenName: String?
         public var idNumbers: [StripeContracts1.V2.Core.Accounts.PersonTokens.Request.Create.IdNumbers]?
         public var legalGender: StripeContracts1.V2.Core.Accounts.PersonTokens.Request.Create.LegalGender?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var nationalities: [String]?
         public var phone: String?
         public var politicalExposure: StripeContracts1.V2.Core.Accounts.PersonTokens.Request.Create.PoliticalExposure?
@@ -104,7 +104,7 @@ extension StripeContracts1.V2.Core.Accounts.PersonTokens.Request {
             givenName: String? = nil,
             idNumbers: [StripeContracts1.V2.Core.Accounts.PersonTokens.Request.Create.IdNumbers]? = nil,
             legalGender: StripeContracts1.V2.Core.Accounts.PersonTokens.Request.Create.LegalGender? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             nationalities: [String]? = nil,
             phone: String? = nil,
             politicalExposure: StripeContracts1.V2.Core.Accounts.PersonTokens.Request.Create.PoliticalExposure? = nil,

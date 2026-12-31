@@ -1,5 +1,4 @@
 public import Stripe_Contracts_9
-public import Stripe_Types
 
 extension Stripe.Path.TestHelpers.Terminal {
     public struct Reader: Sendable {

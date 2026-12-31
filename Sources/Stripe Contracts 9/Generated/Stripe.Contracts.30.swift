@@ -129,7 +129,7 @@ extension StripeContracts9.ThreeDSecure.Authentications.Request {
 }
 
 extension StripeContracts9.ThreeDSecure.Authentications.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -206,7 +206,7 @@ extension StripeContracts9.ThreeDSecure.Authentications.Request {
 }
 
 extension StripeContracts9.ThreeDSecure.Authentications.Request {
-    public struct CancelHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CancelHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -229,7 +229,7 @@ extension StripeContracts9.ThreeDSecure.Authentications.Request {
 }
 
 extension StripeContracts9.ThreeDSecure.Authentications.Request {
-    public struct SubmitHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SubmitHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

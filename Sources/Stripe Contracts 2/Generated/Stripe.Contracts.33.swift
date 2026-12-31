@@ -67,7 +67,7 @@ extension StripeContracts2.V2.Signals.AccountActivities {
 }
 
 extension StripeContracts2.V2.Signals.AccountActivities.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -111,7 +111,7 @@ extension StripeContracts2.V2.Signals.AccountActivities.Request {
 }
 
 extension StripeContracts2.V2.Signals.AccountActivities.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

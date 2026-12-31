@@ -78,7 +78,7 @@ extension StripeContracts9.TestHelpers.Terminal.Readers {
 }
 
 extension StripeContracts9.TestHelpers.Terminal.Readers.Request {
-    public struct PresentPaymentMethodHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PresentPaymentMethodHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -116,7 +116,7 @@ extension StripeContracts9.TestHelpers.Terminal.Readers.Request {
 }
 
 extension StripeContracts9.TestHelpers.Terminal.Readers.Request {
-    public struct SucceedInputCollectionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SucceedInputCollectionHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -139,7 +139,7 @@ extension StripeContracts9.TestHelpers.Terminal.Readers.Request {
 }
 
 extension StripeContracts9.TestHelpers.Terminal.Readers.Request {
-    public struct TimeoutInputCollectionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct TimeoutInputCollectionHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

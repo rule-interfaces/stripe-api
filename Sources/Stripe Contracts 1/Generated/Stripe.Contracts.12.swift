@@ -156,7 +156,7 @@ extension StripeContracts1.V2.Core.Accounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -218,7 +218,7 @@ extension StripeContracts1.V2.Core.Accounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -239,7 +239,7 @@ extension StripeContracts1.V2.Core.Accounts.Request {
         public var displayName: String?
         public var identity: StripeContracts1.V2.Core.Accounts.Request.Update.Identity?
         public var include: [StripeContracts1.V2.Core.Accounts.Request.Update.Include]?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
 
         @inline(never)
         public init(
@@ -252,7 +252,7 @@ extension StripeContracts1.V2.Core.Accounts.Request {
             displayName: String? = nil,
             identity: StripeContracts1.V2.Core.Accounts.Request.Update.Identity? = nil,
             include: [StripeContracts1.V2.Core.Accounts.Request.Update.Include]? = nil,
-            metadata: [String: String]? = nil
+            metadata: [String: String?]? = nil
         ) {
             self.accountToken = accountToken
             self.configuration = configuration
@@ -269,7 +269,7 @@ extension StripeContracts1.V2.Core.Accounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Request {
-    public struct CloseHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CloseHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -290,7 +290,7 @@ extension StripeContracts1.V2.Core.Accounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Request {
-    public struct RejectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RejectHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -315,7 +315,7 @@ extension StripeContracts1.V2.Core.Accounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Request {
-    public struct UnrejectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnrejectHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -8843,7 +8843,7 @@ extension StripeContracts1.V2.Core.Accounts.Request.Update.Identity {
         public var givenName: String?
         public var idNumbers: [StripeContracts1.V2.Core.Accounts.Request.Update.Identity.Individual.IdNumbers]?
         public var legalGender: StripeContracts1.V2.Core.Accounts.Request.Update.Identity.Individual.LegalGender?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var nationalities: [String]?
         public var phone: String?
         public var politicalExposure: StripeContracts1.V2.Core.Accounts.Request.Update.Identity.Individual.PoliticalExposure?
@@ -8863,7 +8863,7 @@ extension StripeContracts1.V2.Core.Accounts.Request.Update.Identity {
             givenName: String? = nil,
             idNumbers: [StripeContracts1.V2.Core.Accounts.Request.Update.Identity.Individual.IdNumbers]? = nil,
             legalGender: StripeContracts1.V2.Core.Accounts.Request.Update.Identity.Individual.LegalGender? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             nationalities: [String]? = nil,
             phone: String? = nil,
             politicalExposure: StripeContracts1.V2.Core.Accounts.Request.Update.Identity.Individual.PoliticalExposure? = nil,

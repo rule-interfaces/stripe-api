@@ -92,7 +92,7 @@ extension StripeContracts7.Reviews.Request {
 }
 
 extension StripeContracts7.Reviews.Request {
-    public struct ApproveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ApproveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

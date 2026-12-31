@@ -1,6 +1,5 @@
 public import Stripe_Calls_1
 import Stripe_Contracts_4
-public import Stripe_Types
 public import Stripe_Types_4
 
 extension Stripe.Path {

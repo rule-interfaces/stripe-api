@@ -1,6 +1,5 @@
 public import Stripe_Calls_1
 public import Stripe_Contracts_3
-public import Stripe_Types
 
 extension Stripe.Path.CreditNote {
     public struct Lines: Sendable {

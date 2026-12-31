@@ -1,7 +1,6 @@
 public import Byte
 public import Stripe_Calls_1
 import Stripe_Contracts_6
-public import Stripe_Types
 
 extension Stripe.Path.Quote {
     public struct Pdf: Sendable {

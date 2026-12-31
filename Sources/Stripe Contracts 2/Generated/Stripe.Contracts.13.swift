@@ -106,7 +106,7 @@ extension StripeContracts2.ApplicationFees.Request {
 }
 
 extension StripeContracts2.ApplicationFees.Request {
-    public struct RefundHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RefundHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

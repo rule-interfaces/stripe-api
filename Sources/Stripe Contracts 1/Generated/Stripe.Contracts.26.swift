@@ -145,7 +145,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -192,7 +192,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -230,7 +230,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
-    public struct CancelHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CancelHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -240,7 +240,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
-    public struct ConfirmHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ConfirmHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -250,7 +250,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
-    public struct RefreshFxQuoteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RefreshFxQuoteHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -260,7 +260,7 @@ extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.PayoutIntents.Request {
-    public struct RefreshRecipientVerificationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RefreshRecipientVerificationHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -62,7 +62,7 @@ extension StripeContracts2.BalanceSettings.Request {
 }
 
 extension StripeContracts2.BalanceSettings.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

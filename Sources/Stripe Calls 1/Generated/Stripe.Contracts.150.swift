@@ -1,5 +1,4 @@
 public import Stripe_Contracts_7
-public import Stripe_Types
 
 extension Stripe.Path.Reporting {
     public struct ReportTypes: Sendable {

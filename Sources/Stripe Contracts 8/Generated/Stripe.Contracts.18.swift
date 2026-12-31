@@ -142,7 +142,7 @@ extension StripeContracts8.Terminal.DeployPlans.Request {
 }
 
 extension StripeContracts8.Terminal.DeployPlans.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -200,7 +200,7 @@ extension StripeContracts8.Terminal.DeployPlans.Request {
 }
 
 extension StripeContracts8.Terminal.DeployPlans.Request {
-    public struct ActivateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ActivateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -221,7 +221,7 @@ extension StripeContracts8.Terminal.DeployPlans.Request {
 }
 
 extension StripeContracts8.Terminal.DeployPlans.Request {
-    public struct AdvanceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AdvanceHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -244,7 +244,7 @@ extension StripeContracts8.Terminal.DeployPlans.Request {
 }
 
 extension StripeContracts8.Terminal.DeployPlans.Request {
-    public struct PauseHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PauseHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -1,7 +1,6 @@
 public import Coder
 public import ISO_4217
 public import Stripe_Contracts_9
-public import Stripe_Types
 
 extension Stripe.Path.TestHelpers.Treasury {
     public struct ReceivedDebits: Sendable {

@@ -125,7 +125,7 @@ extension StripeContracts9.Treasury.FinancialAccounts.Request {
 }
 
 extension StripeContracts9.Treasury.FinancialAccounts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -174,7 +174,7 @@ extension StripeContracts9.Treasury.FinancialAccounts.Request {
 }
 
 extension StripeContracts9.Treasury.FinancialAccounts.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -212,7 +212,7 @@ extension StripeContracts9.Treasury.FinancialAccounts.Request {
 }
 
 extension StripeContracts9.Treasury.FinancialAccounts.Request {
-    public struct CloseHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CloseHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

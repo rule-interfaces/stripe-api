@@ -141,7 +141,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
 }
 
 extension StripeContracts1.V2.Core.EventDestinations.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -211,7 +211,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
 }
 
 extension StripeContracts1.V2.Core.EventDestinations.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -226,7 +226,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
         public var description: String?
         public var enabledEvents: [String]?
         public var include: [String]?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var name: String?
         public var webhookEndpoint: StripeContracts1.V2.Core.EventDestinations.Request.Update.WebhookEndpoint?
 
@@ -234,7 +234,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
             description: String? = nil,
             enabledEvents: [String]? = nil,
             include: [String]? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             name: String? = nil,
             webhookEndpoint: StripeContracts1.V2.Core.EventDestinations.Request.Update.WebhookEndpoint? = nil
         ) {
@@ -249,7 +249,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
 }
 
 extension StripeContracts1.V2.Core.EventDestinations.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -259,7 +259,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
 }
 
 extension StripeContracts1.V2.Core.EventDestinations.Request {
-    public struct DisableHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DisableHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -269,7 +269,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
 }
 
 extension StripeContracts1.V2.Core.EventDestinations.Request {
-    public struct EnableHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct EnableHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -279,7 +279,7 @@ extension StripeContracts1.V2.Core.EventDestinations.Request {
 }
 
 extension StripeContracts1.V2.Core.EventDestinations.Request {
-    public struct PingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PingHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

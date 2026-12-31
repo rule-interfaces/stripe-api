@@ -78,7 +78,7 @@ extension StripeContracts9.TestHelpers.Issuing.PersonalizationDesigns {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.PersonalizationDesigns.Request {
-    public struct ActivateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ActivateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -99,7 +99,7 @@ extension StripeContracts9.TestHelpers.Issuing.PersonalizationDesigns.Request {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.PersonalizationDesigns.Request {
-    public struct DeactivateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeactivateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -120,7 +120,7 @@ extension StripeContracts9.TestHelpers.Issuing.PersonalizationDesigns.Request {
 }
 
 extension StripeContracts9.TestHelpers.Issuing.PersonalizationDesigns.Request {
-    public struct RejectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RejectHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

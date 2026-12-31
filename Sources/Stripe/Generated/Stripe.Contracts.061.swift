@@ -1,7 +1,6 @@
 public import Stripe_Calls_1
 public import Stripe_Contracts_1
 import Stripe_Contracts_11
-public import Stripe_Types
 public import Stripe_Types_4
 
 extension Stripe.Path.V2.Core {
@@ -24,7 +23,7 @@ extension Stripe.Path.V2.Core.EventDestination {
         description: String? = nil,
         enabledEvents: [String]? = nil,
         include: [String]? = nil,
-        metadata: [String: String]? = nil,
+        metadata: [String: String?]? = nil,
         name: String? = nil,
         webhookEndpoint: StripeContracts1.V2.Core.EventDestinations.Request.Update.WebhookEndpoint? = nil,
         idempotencyKey: String? = nil

@@ -1,5 +1,4 @@
 public import Stripe_Contracts_7
-public import Stripe_Types
 
 extension Stripe.Path.Sigma {
     public struct ScheduledQueryRuns: Sendable {

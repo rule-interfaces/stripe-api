@@ -133,7 +133,7 @@ extension StripeContracts3.CreditNotes.Request {
 }
 
 extension StripeContracts3.CreditNotes.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -206,7 +206,7 @@ extension StripeContracts3.CreditNotes.Request {
 }
 
 extension StripeContracts3.CreditNotes.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -231,7 +231,7 @@ extension StripeContracts3.CreditNotes.Request {
 }
 
 extension StripeContracts3.CreditNotes.Request {
-    public struct VoidHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct VoidHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -149,7 +149,7 @@ extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -184,7 +184,7 @@ extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -207,7 +207,7 @@ extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
-    public struct ArchiveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ArchiveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -217,7 +217,7 @@ extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
-    public struct ConfirmMicrodepositsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ConfirmMicrodepositsHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -240,7 +240,7 @@ extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
-    public struct SendMicrodepositsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendMicrodepositsHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -250,7 +250,7 @@ extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
 }
 
 extension StripeContracts1.V2.Core.Vault.UsBankAccounts.Request {
-    public struct UnarchiveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnarchiveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

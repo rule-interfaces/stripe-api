@@ -37,7 +37,7 @@ extension StripeContracts8.Terminal.Refunds {
 }
 
 extension StripeContracts8.Terminal.Refunds.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

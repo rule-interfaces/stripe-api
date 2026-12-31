@@ -188,7 +188,7 @@ extension StripeContracts6.PaymentRecords.Request {
 }
 
 extension StripeContracts6.PaymentRecords.Request {
-    public struct ReportPaymentAttemptHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReportPaymentAttemptHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -238,7 +238,7 @@ extension StripeContracts6.PaymentRecords.Request {
 }
 
 extension StripeContracts6.PaymentRecords.Request {
-    public struct ReportPaymentAttemptCanceledHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReportPaymentAttemptCanceledHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -263,7 +263,7 @@ extension StripeContracts6.PaymentRecords.Request {
 }
 
 extension StripeContracts6.PaymentRecords.Request {
-    public struct ReportPaymentAttemptFailedHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReportPaymentAttemptFailedHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -288,7 +288,7 @@ extension StripeContracts6.PaymentRecords.Request {
 }
 
 extension StripeContracts6.PaymentRecords.Request {
-    public struct ReportPaymentAttemptGuaranteedHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReportPaymentAttemptGuaranteedHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -313,7 +313,7 @@ extension StripeContracts6.PaymentRecords.Request {
 }
 
 extension StripeContracts6.PaymentRecords.Request {
-    public struct ReportPaymentAttemptInformationalHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReportPaymentAttemptInformationalHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -348,7 +348,7 @@ extension StripeContracts6.PaymentRecords.Request {
 }
 
 extension StripeContracts6.PaymentRecords.Request {
-    public struct ReportRefundHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReportRefundHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -1,7 +1,6 @@
 public import Stripe_Calls_1
 import Stripe_Contracts_11
 public import Stripe_Contracts_2
-public import Stripe_Types
 
 extension Stripe.Path.V2.Signals {
     public struct AccountSignals: Sendable {

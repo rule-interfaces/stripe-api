@@ -81,7 +81,7 @@ extension StripeContracts1.V2.MoneyManagement.InboundTransfers.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.InboundTransfers.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

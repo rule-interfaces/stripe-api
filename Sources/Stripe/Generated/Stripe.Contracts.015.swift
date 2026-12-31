@@ -2,7 +2,6 @@ public import Coder
 public import ISO_4217
 public import Stripe_Calls_1
 public import Stripe_Contracts_9
-public import Stripe_Types
 
 extension Stripe.Path.Treasury {
     public struct InboundTransfers: Sendable {

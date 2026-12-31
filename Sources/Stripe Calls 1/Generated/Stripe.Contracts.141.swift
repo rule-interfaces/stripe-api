@@ -1,5 +1,4 @@
 public import Stripe_Contracts_6
-public import Stripe_Types
 
 extension Stripe.Path.Radar {
     public struct PaymentEvaluations: Sendable {

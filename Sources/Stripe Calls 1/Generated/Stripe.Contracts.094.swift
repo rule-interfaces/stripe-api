@@ -1,7 +1,6 @@
 public import Coder
 public import ISO_4217
 public import Stripe_Contracts_4
-public import Stripe_Types
 public import Stripe_Types_7
 
 extension Stripe.Path {

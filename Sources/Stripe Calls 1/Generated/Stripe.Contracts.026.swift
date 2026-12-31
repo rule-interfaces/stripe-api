@@ -1,5 +1,4 @@
 public import Stripe_Contracts_2
-public import Stripe_Types
 public import Stripe_Types_4
 
 extension Stripe.Path.Billing {

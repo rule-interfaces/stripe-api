@@ -1,5 +1,4 @@
 public import Stripe_Contracts_3
-public import Stripe_Types
 
 extension Stripe.Path.Checkout {
     public struct Session: Sendable {

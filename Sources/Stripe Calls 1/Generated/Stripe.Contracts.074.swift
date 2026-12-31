@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import Stripe_Contracts_4
-public import Stripe_Types
 public import Stripe_Types_1
 
 extension Stripe.Path {

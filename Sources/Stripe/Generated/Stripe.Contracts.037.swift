@@ -2,7 +2,6 @@ public import JSON
 public import Stripe_Calls_1
 public import Stripe_Contracts_1
 import Stripe_Contracts_11
-public import Stripe_Types
 
 extension Stripe.Path.V2.Billing {
     public struct MeterEventStream: Sendable {

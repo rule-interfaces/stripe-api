@@ -1,5 +1,4 @@
 public import Stripe_Contracts_2
-public import Stripe_Types
 
 extension Stripe.Path.Billing {
     public struct CreditBalanceTransactions: Sendable {

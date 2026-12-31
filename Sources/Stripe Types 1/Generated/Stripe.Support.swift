@@ -65,12 +65,11 @@ extension Stripe {
 
 extension Stripe.Alternatives: JSON.Coding {
     public typealias Input = JSON.Span.Stream
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Output { try read(try JSON.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Output, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Output, into buffer: inout Buffer) throws(JSON.Error) {
         JSON.Encode.encode(try write(copy output).value, into: &buffer)
     }
 }
@@ -178,12 +177,11 @@ extension Stripe.Indirect {
 extension Stripe.Indirect.Codec {
     public typealias Input = JSON.Span.Stream
     public typealias Output = Stripe.Indirect<Value>
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Stripe.Indirect<Value> { .init(try Value.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Stripe.Indirect<Value>, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Stripe.Indirect<Value>, into buffer: inout Buffer) throws(JSON.Error) {
         try Value.coder.serialize(output.value, into: &buffer)
     }
 }
@@ -206,7 +204,6 @@ extension Stripe.Expandable {
 extension Stripe.Expandable.Codec {
     public typealias Input = JSON.Span.Stream
     public typealias Output = Stripe.Expandable<Value>
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Stripe.Expandable<Value> {
@@ -214,7 +211,7 @@ extension Stripe.Expandable.Codec {
         return json.isString ? .id(try String.coder.parse(json: json)) : .object(.init(try Value.coder.parse(json: json)))
     }
 
-    public func serialize(_ output: borrowing Stripe.Expandable<Value>, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Stripe.Expandable<Value>, into buffer: inout Buffer) throws(JSON.Error) {
         switch copy output {
         case .id(let id): try String.coder.serialize(id, into: &buffer)
         case .object(let object): try Value.coder.serialize(object.value, into: &buffer)

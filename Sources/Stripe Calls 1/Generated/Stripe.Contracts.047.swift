@@ -1,7 +1,6 @@
 public import Coder
 public import Decimal
 public import Stripe_Contracts_3
-public import Stripe_Types
 public import Stripe_Types_6
 
 extension Stripe.Path.Climate {

@@ -1,6 +1,5 @@
 public import Stripe_Calls_1
 import Stripe_Contracts_7
-public import Stripe_Types
 public import Stripe_Types_7
 
 extension Stripe.Path.Subscription {

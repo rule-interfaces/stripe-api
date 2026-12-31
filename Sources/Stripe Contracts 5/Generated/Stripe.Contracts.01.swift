@@ -144,7 +144,7 @@ extension StripeContracts5.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts5.Issuing.Authorizations.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -167,7 +167,7 @@ extension StripeContracts5.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts5.Issuing.Authorizations.Request {
-    public struct ApproveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ApproveHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -192,7 +192,7 @@ extension StripeContracts5.Issuing.Authorizations.Request {
 }
 
 extension StripeContracts5.Issuing.Authorizations.Request {
-    public struct DeclineHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeclineHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

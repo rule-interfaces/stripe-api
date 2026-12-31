@@ -1,7 +1,6 @@
 public import Coder
 public import ISO_4217
 public import Stripe_Contracts_8
-public import Stripe_Types
 public import Stripe_Types_6
 
 extension Stripe.Path.Tax {

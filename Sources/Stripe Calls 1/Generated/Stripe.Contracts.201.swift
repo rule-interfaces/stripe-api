@@ -1,5 +1,4 @@
 public import Stripe_Contracts_8
-public import Stripe_Types
 public import Stripe_Types_1
 public import Stripe_Types_6
 

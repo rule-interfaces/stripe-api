@@ -1,6 +1,5 @@
 public import Stripe_Calls_1
 public import Stripe_Contracts_2
-public import Stripe_Types
 public import Stripe_Types_4
 public import Stripe_Types_7
 

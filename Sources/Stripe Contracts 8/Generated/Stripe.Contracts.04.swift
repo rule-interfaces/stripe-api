@@ -57,7 +57,7 @@ extension StripeContracts8.Tax.Calculations {
 }
 
 extension StripeContracts8.Tax.Calculations.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

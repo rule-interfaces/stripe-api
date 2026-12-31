@@ -121,7 +121,7 @@ extension StripeContracts1.V2.Core.Accounts.Persons.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Persons.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -199,7 +199,7 @@ extension StripeContracts1.V2.Core.Accounts.Persons.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Persons.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -221,7 +221,7 @@ extension StripeContracts1.V2.Core.Accounts.Persons.Request {
         public var givenName: String?
         public var idNumbers: [StripeContracts1.V2.Core.Accounts.Persons.Request.Update.IdNumbers]?
         public var legalGender: StripeContracts1.V2.Core.Accounts.Persons.Request.Update.LegalGender?
-        public var metadata: [String: String]?
+        public var metadata: [String: String?]?
         public var nationalities: [String]?
         public var personToken: String?
         public var phone: String?
@@ -243,7 +243,7 @@ extension StripeContracts1.V2.Core.Accounts.Persons.Request {
             givenName: String? = nil,
             idNumbers: [StripeContracts1.V2.Core.Accounts.Persons.Request.Update.IdNumbers]? = nil,
             legalGender: StripeContracts1.V2.Core.Accounts.Persons.Request.Update.LegalGender? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: String?]? = nil,
             nationalities: [String]? = nil,
             personToken: String? = nil,
             phone: String? = nil,
@@ -277,7 +277,7 @@ extension StripeContracts1.V2.Core.Accounts.Persons.Request {
 }
 
 extension StripeContracts1.V2.Core.Accounts.Persons.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

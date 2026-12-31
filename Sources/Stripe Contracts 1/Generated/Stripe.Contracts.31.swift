@@ -45,7 +45,7 @@ extension StripeContracts1.V2.MoneyManagement.TestHelpers.FinancialAddresses {
 }
 
 extension StripeContracts1.V2.MoneyManagement.TestHelpers.FinancialAddresses.Request {
-    public struct CreditHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreditHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

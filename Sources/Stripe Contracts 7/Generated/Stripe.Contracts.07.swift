@@ -168,7 +168,7 @@ extension StripeContracts7.SetupIntents.Request {
 }
 
 extension StripeContracts7.SetupIntents.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -271,7 +271,7 @@ extension StripeContracts7.SetupIntents.Request {
 }
 
 extension StripeContracts7.SetupIntents.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -331,7 +331,7 @@ extension StripeContracts7.SetupIntents.Request {
 }
 
 extension StripeContracts7.SetupIntents.Request {
-    public struct CancelHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CancelHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -354,7 +354,7 @@ extension StripeContracts7.SetupIntents.Request {
 }
 
 extension StripeContracts7.SetupIntents.Request {
-    public struct ConfirmHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ConfirmHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -408,7 +408,7 @@ extension StripeContracts7.SetupIntents.Request {
 }
 
 extension StripeContracts7.SetupIntents.Request {
-    public struct VerifyMicrodepositsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct VerifyMicrodepositsHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

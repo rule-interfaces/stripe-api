@@ -65,7 +65,7 @@ extension StripeContracts5.Issuing.Settlements.Request {
 }
 
 extension StripeContracts5.Issuing.Settlements.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

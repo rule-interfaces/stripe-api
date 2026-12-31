@@ -108,7 +108,7 @@ extension StripeContracts9.TestHelpers.TestClocks.Request {
 }
 
 extension StripeContracts9.TestHelpers.TestClocks.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -146,7 +146,7 @@ extension StripeContracts9.TestHelpers.TestClocks.Request {
 }
 
 extension StripeContracts9.TestHelpers.TestClocks.Request {
-    public struct AdvanceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AdvanceHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -1,5 +1,4 @@
 public import Stripe_Contracts_8
-public import Stripe_Types
 
 extension Stripe.Path.Tax.Transaction {
     public struct LineItems: Sendable {

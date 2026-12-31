@@ -67,7 +67,7 @@ extension StripeContracts1.V2.MoneyManagement.RecipientVerifications {
 }
 
 extension StripeContracts1.V2.MoneyManagement.RecipientVerifications.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -90,7 +90,7 @@ extension StripeContracts1.V2.MoneyManagement.RecipientVerifications.Request {
 }
 
 extension StripeContracts1.V2.MoneyManagement.RecipientVerifications.Request {
-    public struct AcknowledgeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AcknowledgeHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

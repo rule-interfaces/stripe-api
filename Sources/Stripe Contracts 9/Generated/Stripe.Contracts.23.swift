@@ -77,7 +77,7 @@ extension StripeContracts9.TestHelpers.Treasury.InboundTransfers {
 }
 
 extension StripeContracts9.TestHelpers.Treasury.InboundTransfers.Request {
-    public struct FailHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FailHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -100,7 +100,7 @@ extension StripeContracts9.TestHelpers.Treasury.InboundTransfers.Request {
 }
 
 extension StripeContracts9.TestHelpers.Treasury.InboundTransfers.Request {
-    public struct ReturnHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReturnHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -123,7 +123,7 @@ extension StripeContracts9.TestHelpers.Treasury.InboundTransfers.Request {
 }
 
 extension StripeContracts9.TestHelpers.Treasury.InboundTransfers.Request {
-    public struct SucceedHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SucceedHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
