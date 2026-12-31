@@ -15,7 +15,11 @@ extension Stripe.Example {
     }
 
     public static func event(_ sparse: String) -> String {
-        guard (try? JSON.parse(sparse)) != nil else { return sparse }
+        do throws(JSON.Error) {
+            _ = try JSON.parse(sparse)
+        } catch {
+            return sparse
+        }
         let event = completed(sparse, of: .event)
         guard let type = String(event["type"] as JSON?), let kind = Kind(event: type) else { return event.serialize() }
         let object = completed(event["data"]["object"], over: json(kind.sample))
