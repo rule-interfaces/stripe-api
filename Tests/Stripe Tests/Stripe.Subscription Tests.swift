@@ -19,7 +19,7 @@ struct `Stripe.Subscription Tests` {
         var subscription = Self.subscription([1, 1])
         subscription.items.data[0].currentPeriodEnd = 10
         subscription.items.data[1].currentPeriodEnd = 20
-        #expect(subscription.periodEnd == 20)
+        #expect(subscription.period.end == 20)
     }
 
     @Test

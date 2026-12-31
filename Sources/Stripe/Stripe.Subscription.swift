@@ -10,7 +10,7 @@ extension Stripe.Subscription {
         }
     }
 
-    public var periodEnd: Int64? {
-        items.data.compactMap(\.currentPeriodEnd).max()
+    public var period: Period {
+        Period(end: items.data.compactMap(\.currentPeriodEnd).max())
     }
 }
