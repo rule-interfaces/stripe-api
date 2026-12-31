@@ -22,11 +22,6 @@
     "/v2/core/accounts/{id}/reject": "/v2/core/accounts/{account_id}/reject",
     "/v2/core/accounts/{id}/unreject": "/v2/core/accounts/{account_id}/unreject"
   },
-  "parameters": {
-    "subscription_exposed_id": {
-      "name": "subscription"
-    }
-  },
   "steps": {
     "/v1/accounts/{account}/bank_accounts/{id}": "bankAccount",
     "/v1/accounts/{account}/external_accounts/{id}": "externalAccount",

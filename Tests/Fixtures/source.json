@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/stripe/openapi/master/latest/openapi.spec3.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/stripe/openapi/master/openapi/fixtures3.json",
+    "file": "Tests/Fixtures/fixtures3.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/stripe/openapi/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE-MIT",
+    "unchanged": true
+  }
+]
