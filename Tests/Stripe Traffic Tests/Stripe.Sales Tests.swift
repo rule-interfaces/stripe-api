@@ -141,7 +141,7 @@
         Operation.Walk.Limit(pages: pages, items: 1000).flatMap { limit in
             Stripe.Sales(
                 of: product,
-                link: "plink_notes",
+                link: .id("plink_notes"),
                 tests: [early, "cs_kept"],
                 limit: limit,
                 key: key,

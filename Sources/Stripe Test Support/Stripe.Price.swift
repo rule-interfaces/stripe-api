@@ -3,7 +3,7 @@ public import Stripe
 extension Stripe.Price {
     public static func invented(
         _ id: String = "price_test_1",
-        product: String = "prod_test_1",
+        product: Stripe.Price.Product = .text("prod_test_1"),
         lookupKey: String? = nil,
         nickname: String? = nil,
         unitAmount: Int64? = nil,
@@ -18,7 +18,7 @@ extension Stripe.Price {
         }
         made.id = id
         made.active = true
-        made.product = .text(product)
+        made.product = product
         made.lookupKey = lookupKey
         made.nickname = nickname
         made.unitAmount = unitAmount

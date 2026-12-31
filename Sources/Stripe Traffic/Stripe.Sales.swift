@@ -14,7 +14,7 @@
 
             public let product: Traffic.Product
 
-            public let link: String?
+            public let link: Stripe.Expandable<Stripe.PaymentLink>?
 
             public let tests: Set<String>
 
@@ -27,7 +27,7 @@
     extension Stripe.Sales {
         public init?(
             of product: Traffic.Product,
-            link: String?,
+            link: Stripe.Expandable<Stripe.PaymentLink>?,
             tests: Set<String> = [],
             field: String = "app",
             limit: Operation.Walk.Limit,
@@ -52,7 +52,7 @@
 
     extension Stripe.Sales {
         func owns(_ session: Stripe.CheckoutSession) -> Bool {
-            session.metadata?[field] == product.slug || (link != nil && session.paymentLink?.id == link)
+            session.metadata?[field] == product.slug || (link != nil && session.paymentLink?.id == link?.id)
         }
     }
 #endif
