@@ -1,11 +1,12 @@
 import Cardinal
 import Interface_Test_Support
 import Operation_Walk
+import Standard_Library_Extensions_Test_Support
 import Stripe
 import Stripe_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Stripe.API Tests` {
     static func served(_ api: Stripe.API) -> Stripe.API { Stripe.API(sending: Stripe.API.served(api)) }
 

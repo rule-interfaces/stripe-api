@@ -11,10 +11,11 @@
     import Stripe_Licensing
     import Stripe_Test_Support
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
 
-    @Suite(.timeLimit(.minutes(1))) struct `Licensing.Shop.Purchases Tests` {
+    @Suite(.hang) struct `Licensing.Shop.Purchases Tests` {
         static let secret = "whsec_invented"
 
         static func session(

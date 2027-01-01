@@ -4,6 +4,7 @@ import HTTP_Router_Interface
 import IETF_RFC_9110
 import Interface
 import Interface_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Stripe
 import Testing
 
@@ -31,7 +32,7 @@ extension Stripe.Webhook.Test.Integration {
         })
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a signed delivery printed by the webhook's router is answered by the served interface`() async throws {
         let events = Interface.Recording<Stripe.Event>()
         let signature = Stripe.Webhook.Signature(of: Array(Self.payload.utf8), stamp: "1765400000", secret: Self.secret)
@@ -43,7 +44,7 @@ extension Stripe.Webhook.Test.Integration {
         #expect(events.calls == [try Stripe.Event(Array(Self.payload.utf8))])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a delivery whose body was changed is refused and reaches no one`() async throws {
         let events = Interface.Recording<Stripe.Event>()
         let signature = Stripe.Webhook.Signature(of: Array(Self.payload.utf8), stamp: "1765400000", secret: Self.secret)

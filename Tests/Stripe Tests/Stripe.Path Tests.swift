@@ -1,8 +1,9 @@
+import Standard_Library_Extensions_Test_Support
 import Stripe
 import Stripe_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Stripe.Path Tests` {
     static func gets(_ reference: String, _ call: (Stripe.Path) async throws -> Void) async throws {
         try await sends(.get, reference, "", key: nil, call)

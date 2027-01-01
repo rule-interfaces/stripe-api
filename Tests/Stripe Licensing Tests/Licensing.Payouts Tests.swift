@@ -10,6 +10,7 @@
     import Stripe_Licensing
     import Stripe
     import Stripe_Test_Support
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
 
@@ -24,7 +25,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1))) func `a person's account is opened under the person's key, onboarded on Stripe's page, and ready once it can be paid`() async throws {
+        @Test(.hang) func `a person's account is opened under the person's key, onboarded on Stripe's page, and ready once it can be paid`() async throws {
             let payouts = try Self.payouts
             #expect(try await payouts.open(payee: .init(rawValue: "person-7"), email: .init("ada@example.com")) == "acct_test_payee-person-7")
             #expect(
@@ -44,7 +45,7 @@
             func record(_ account: Stripe.API.Accounts.Create.Input) { accounts.append(account) }
         }
 
-        @Test(.timeLimit(.minutes(1))) func `an opened account carries the person's key as its metadata and as its idempotency key, and names no creator`() async throws {
+        @Test(.hang) func `an opened account carries the person's key as its metadata and as its idempotency key, and names no creator`() async throws {
             let opened = Opened()
             let held = Stripe.API.holding([])
             var recorded = held
@@ -60,7 +61,7 @@
             #expect(await opened.accounts.map(\.headers.idempotencyKey) == ["payee-person-7"])
         }
 
-        @Test(.timeLimit(.minutes(1))) func `a month's share is paid once the account is ready, as one transfer per currency under the payout's key`() async throws {
+        @Test(.hang) func `a month's share is paid once the account is ready, as one transfer per currency under the payout's key`() async throws {
             let sale = try await `Licensing.Sale Tests`.sale(letters: .init(), stripe: `Licensing.Sale Tests`.settled(fee: 0))
             guard case .granted(let yearly) = try await sale.receive(`Licensing.Sale Tests`.delivery(`Licensing.Sale Tests`.completed())) else {
                 Issue.record("no licence")
@@ -88,7 +89,7 @@
             #expect(try await Licensing.Sale.pay(.init(rawValue: "linus"), to: "acct_new", in: january, by: pool, mode: .test, over: try Self.payouts, in: sale).isEmpty)
         }
 
-        @Test(.timeLimit(.minutes(1))) func `a key that cannot be sent in a header refuses every call to Stripe`() async throws {
+        @Test(.hang) func `a key that cannot be sent in a header refuses every call to Stripe`() async throws {
             let network = HTTP.Client.answered { _ in HTTP.Router.Response(status: .ok) }
             let payouts = Licensing.Payouts.stripe(key: "sk test", over: network)
             let month = try Licensing.Payout.Period.month(of: .init(secondsSinceUnixEpoch: 1_800_000_000))
