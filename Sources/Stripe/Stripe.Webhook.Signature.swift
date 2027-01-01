@@ -3,7 +3,7 @@ import Signature
 import Signature_Timestamped
 
 extension Stripe.Webhook {
-    @frozen public struct Signature: Hashable, Sendable {
+    @frozen public struct Signature: Hashable {
         public let stamp: String
         public let codes: [String]
 

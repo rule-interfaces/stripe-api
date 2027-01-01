@@ -1,7 +1,7 @@
 public import IETF_RFC_9110
 
 extension Stripe {
-    @frozen public struct Version: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Version: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

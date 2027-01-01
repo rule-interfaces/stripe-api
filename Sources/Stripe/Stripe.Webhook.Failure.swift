@@ -1,5 +1,5 @@
 extension Stripe.Webhook {
-    @frozen public enum Failure: Swift.Error, Hashable, Sendable {
+    @frozen public enum Failure: Swift.Error, Hashable {
         case missing
         case mismatch
         case stale

@@ -1,5 +1,5 @@
 extension Stripe.Event {
-    @frozen public enum Kind: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Kind: String, Hashable, CaseIterable {
         case completed = "checkout.session.completed"
         case succeeded = "checkout.session.async_payment_succeeded"
         case paid = "invoice.paid"

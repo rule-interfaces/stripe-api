@@ -1,5 +1,5 @@
 extension Stripe {
-    @frozen public enum Mode: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Mode: String, Hashable, CaseIterable {
         case live
         case test
     }
