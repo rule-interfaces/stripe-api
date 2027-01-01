@@ -48,23 +48,29 @@ extension Stripe.API.Subscriptions {
             answering: Interface::Interface.Replaced(held, Update.self) { input throws(Stripe.Failure) in
                 var subscription = try subscriptions.held(input.subscription, "subscription")
                 let update = input.request
+                var places = Dictionary(grouping: subscription.items.data.indices) { subscription.items.data[$0].id }
+                var deleted: Set<Int> = []
                 for change in update.items ?? [] {
                     if let id = change.id {
-                        guard let index = subscription.items.data.firstIndex(where: { $0.id == id }) else {
+                        guard let index = places[id]?.first else {
                             throw .refused(.missing(id, kind: "subscription item"), .badRequest)
                         }
                         if change.deleted == true {
-                            subscription.items.data.remove(at: index)
+                            places[id]?.removeFirst()
+                            deleted.insert(index)
                             continue
                         }
                         if let quantity = change.quantity { subscription.items.data[index].quantity = quantity }
                         if let price = change.price { subscription.items.data[index].price = priced[price] ?? .invented(price) }
                     } else if let price = change.price {
                         guard let found = priced[price] else { throw .refused(.missing(price, kind: "price"), .badRequest) }
-                        let number = subscription.items.data.count + 1
-                        subscription.items.data.append(.invented("si_test_\(number)", price: found, quantity: change.quantity ?? 1))
+                        let number = subscription.items.data.count - deleted.count + 1
+                        let added = Stripe.SubscriptionItem.invented("si_test_\(number)", price: found, quantity: change.quantity ?? 1)
+                        places[added.id, default: []].append(subscription.items.data.count)
+                        subscription.items.data.append(added)
                     }
                 }
+                subscription.items.data = subscription.items.data.enumerated().filter { !deleted.contains($0.offset) }.map(\.element)
                 if let isEnding = update.cancelAtPeriodEnd { subscription.cancelAtPeriodEnd = isEnding }
                 if case .set(let metadata)? = update.metadata { subscription.metadata = metadata }
                 if case .set(let discounts)? = update.discounts { subscription.discounts = discounts.compactMap(\.discount).map { .id($0) } }

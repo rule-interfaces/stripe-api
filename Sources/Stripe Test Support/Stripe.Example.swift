@@ -61,7 +61,8 @@ extension Stripe.Example {
         let own = String(stated["object"] as JSON?).flatMap(Kind.init(rawValue:))
         let whole = (own.map { json($0.sample) } ?? base)?.object ?? []
         let keys = Set(members.map(\.key))
-        let given = members.map { member in (member.key, completed(member.value, over: whole.first { $0.key == member.key }?.value)) }
+        let bases = Dictionary(whole.map { ($0.key, $0.value) }, uniquingKeysWith: { first, _ in first })
+        let given = members.map { member in (member.key, completed(member.value, over: bases[member.key])) }
         let object = JSON.object(given + whole.filter { !keys.contains($0.key) }.map { ($0.key, $0.value) })
         return own.map { filled(object, as: $0.shape, within: [:]) } ?? object
     }
