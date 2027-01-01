@@ -72,7 +72,7 @@ struct `Stripe.API Tests` {
 
     @Test
     func `the served fake opens an account, and pays only one that can be paid`() async throws {
-        let stripe = Stripe.Path(Self.served(.holding(accounts: [.invented("acct_ready", payable: true), .invented("acct_new", payable: false)])))
+        let stripe = Stripe.Path(Self.served(.holding(accounts: [.invented("acct_ready") { $0.payoutsEnabled = true }, .invented("acct_new") { $0.payoutsEnabled = false }])))
         #expect(try await stripe.accounts.create(email: "ada@example.com", idempotencyKey: "ada").id == "acct_test_ada")
         #expect(try await stripe.accountLinks.create(account: "acct_new", type: .accountOnboarding).url == "https://connect.stripe.com/setup/e/acct_new")
         #expect(try await stripe.transfers.create(currency: Stripe.currency(.eur), destination: "acct_ready", amount: 500, idempotencyKey: "k1").id == "tr_test_k1")

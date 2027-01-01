@@ -1,4 +1,5 @@
 import Stripe
+import Stripe_Test_Support
 import Testing
 
 @Suite
@@ -9,6 +10,10 @@ struct `Stripe.Mode Tests` {
         #expect(Stripe.Mode(session: "cs_test_a1") == .test)
         #expect(Stripe.Mode(session: "pi_1") == nil)
         #expect(["sk_live_x", "rk_live_x", "sk_test_x", "rk_test_x", "pk_live_x"].map { Stripe.Mode(key: $0) } == [.live, .live, .test, .test, nil])
-        #expect([true, false].map { Stripe.Mode(livemode: $0) } == [.live, .test])
+        var session = Stripe.CheckoutSession.invented(1)
+        session.livemode = true
+        #expect(Stripe.Mode(session) == .live)
+        session.livemode = false
+        #expect(Stripe.Mode(session) == .test)
     }
 }

@@ -132,7 +132,14 @@
             for charge in charges {
                 var session = Self.session()
                 var intent = Stripe.PaymentIntent.invented("pi_1")
-                intent.latestCharge = .object(.init(.invented("ch_1", refunded: charge.refunded, disputed: charge.disputed)))
+                intent.latestCharge = .object(
+                    .init(
+                        .invented("ch_1") {
+                            $0.refunded = charge.refunded
+                            $0.disputed = charge.disputed
+                        }
+                    )
+                )
                 session.paymentIntent = .object(.init(intent))
                 let purchase = try #require(try await Self.purchases(.holding([session])).find(id: "cs_test_1"))
 
@@ -159,9 +166,9 @@
                     Self.session("cs_test_3", intent: "pi_3"), Self.session("cs_test_4", intent: "pi_4"),
                 ],
                 refunds: [
-                    .invented("re_1", charge: .object(.init(.invented("ch_1", refunded: true))), intent: "pi_1"),
+                    .invented("re_1", charge: .object(.init(.invented("ch_1") { $0.refunded = true })), intent: "pi_1"),
                     .invented("re_2", charge: .object(.init(.invented("ch_2"))), intent: "pi_2"),
-                    .invented("re_3", status: "pending", charge: .object(.init(.invented("ch_3", refunded: true))), intent: "pi_3"),
+                    .invented("re_3", status: "pending", charge: .object(.init(.invented("ch_3") { $0.refunded = true })), intent: "pi_3"),
                 ],
                 disputes: [.invented("dp_1", intent: "pi_4")]
             )

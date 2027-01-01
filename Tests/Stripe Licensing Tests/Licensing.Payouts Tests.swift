@@ -19,8 +19,8 @@
 
         static var payouts: Licensing.Payouts {
             get throws {
-                let ready = Stripe.Account.invented("acct_ready", payable: true)
-                let unready = Stripe.Account.invented("acct_new", payable: false)
+                let ready = Stripe.Account.invented("acct_ready") { $0.payoutsEnabled = true }
+                let unready = Stripe.Account.invented("acct_new") { $0.payoutsEnabled = false }
                 return .stripe(Stripe.API(sending: Stripe.API.served(.holding([], accounts: [ready, unready]))))
             }
         }

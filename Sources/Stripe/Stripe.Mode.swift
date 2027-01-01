@@ -6,8 +6,12 @@ extension Stripe {
 }
 
 extension Stripe.Mode {
-    public init(livemode: Bool) {
-        self = livemode ? .live : .test
+    public init(_ event: Stripe.Event) {
+        self = event.livemode ? .live : .test
+    }
+
+    public init(_ session: Stripe.CheckoutSession) {
+        self = session.livemode ? .live : .test
     }
 
     public init?(key: String) {

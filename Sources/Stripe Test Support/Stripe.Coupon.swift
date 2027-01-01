@@ -7,7 +7,7 @@ extension Stripe.Coupon {
         duration: Duration = .once,
         percentOff: Double? = nil,
         amountOff: Int64? = nil,
-        valid: Bool = true
+        change: (inout Self) -> Void = { _ in }
     ) -> Self {
         var made: Self = Stripe.Example.made(as: .coupon)
         made.id = id
@@ -15,7 +15,8 @@ extension Stripe.Coupon {
         made.duration = duration
         made.percentOff = percentOff
         made.amountOff = amountOff
-        made.valid = valid
+        made.valid = true
+        change(&made)
         return made
     }
 }

@@ -15,7 +15,7 @@
             let charge = session.paymentIntent?.object?.latestCharge?.object
             self.init(
                 id: session.id,
-                mode: Licensing.Mode(Stripe.Mode(livemode: session.livemode)),
+                mode: Licensing.Mode(Stripe.Mode(session)),
                 created: Time.Instant(secondsSinceUnixEpoch: session.created),
                 payment: payment,
                 offer: session.paymentLink?.id,

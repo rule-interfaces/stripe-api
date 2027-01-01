@@ -8,7 +8,7 @@ extension Stripe.Subscription {
         items: [Stripe.SubscriptionItem] = [],
         metadata: [String: String] = [:],
         discounts: [Stripe.Discount] = [],
-        cancelAtPeriodEnd: Bool? = nil
+        change: (inout Self) -> Void = { _ in }
     ) -> Self {
         var made: Self = Stripe.Example.made(as: .subscription)
         made.id = id
@@ -18,7 +18,8 @@ extension Stripe.Subscription {
         made.currency = Stripe.currency(.eur)
         made.metadata = metadata
         made.discounts = discounts.map { .object(.init($0)) }
-        made.cancelAtPeriodEnd = cancelAtPeriodEnd
+        made.cancelAtPeriodEnd = nil
+        change(&made)
         return made
     }
 }

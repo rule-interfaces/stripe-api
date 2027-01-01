@@ -8,7 +8,7 @@ extension Stripe.API.Accounts {
         held = Self(
             answering: Interface::Interface.Replaced(held, Create.self) { input throws(Stripe.Failure) in
                 let create = input.request
-                var account = Stripe.Account.invented("acct_test_" + (input.headers.idempotencyKey ?? "\(accounts.count + 1)"), payable: false)
+                var account = Stripe.Account.invented("acct_test_" + (input.headers.idempotencyKey ?? "\(accounts.count + 1)")) { $0.payoutsEnabled = false }
                 account.email = create.email
                 account.country = create.country
                 account.detailsSubmitted = false

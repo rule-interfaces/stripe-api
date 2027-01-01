@@ -19,10 +19,10 @@
                 self = .bought(Licensing.Shop.Purchase(session))
 
             case .refunded, .disputed:
-                self = .returned(Licensing.Mode(Stripe.Mode(livemode: event.livemode)))
+                self = .returned(Licensing.Mode(Stripe.Mode(event)))
 
             case .paid, .deleted, .declined, .settled, .charged, .refused, .added, .altered, .removed, nil:
-                self = .other(Licensing.Mode(Stripe.Mode(livemode: event.livemode)))
+                self = .other(Licensing.Mode(Stripe.Mode(event)))
             }
         }
     }
