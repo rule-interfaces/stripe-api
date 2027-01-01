@@ -17,9 +17,8 @@ struct `Stripe.Samples Tests` {
     static func kept<Value: JSON.Coded & Equatable>(_ type: Value.Type) -> Reading {
         { sample in
             let value = try Value.coder.parse(json: sample)
-            var bytes: [UInt8] = []
-            try Value.coder.serialize(value, into: &bytes)
-            return try Value.coder.parse(String(decoding: bytes, as: UTF8.self)) == value
+            let bytes: [Byte] = try Value.coder.serialize(value)
+            return try Value.coder.parse(bytes.span) == value
         }
     }
 
