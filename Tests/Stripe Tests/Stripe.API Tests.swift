@@ -1,4 +1,5 @@
 import Cardinal
+import Interface
 import Interface_Test_Support
 import Operation_Walk
 import Standard_Library_Extensions_Test_Support
@@ -9,6 +10,14 @@ import Testing
 @Suite(.hang)
 struct `Stripe.API Tests` {
     static func served(_ api: Stripe.API) -> Stripe.API { Stripe.API(sending: Stripe.API.served(api)) }
+
+    @Test
+    func `a call sent over the wire or recorded on the way answers as the fake does`() async {
+        let stripe = Stripe.API.holding(payouts: [.invented("po_1", amount: 1_200, arrival: 1)])
+        let payouts = Interface.Path<Stripe.API, Stripe.API>.root.appending(Stripe.API.Structure.payouts.self)
+        #expect(await Stripe.API.Laws.answers(Stripe.API.Payouts.List.self, .init(.init()), at: payouts, as: stripe))
+        #expect(await Stripe.API.Laws.recorded(Stripe.API.Payouts.List.self, .init(.init()), at: payouts, as: stripe))
+    }
 
     @Test
     func `every page of a list is walked, with its filters and in its order`() async throws {

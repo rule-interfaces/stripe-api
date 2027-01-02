@@ -6,6 +6,7 @@ import Interface
 import Interface_Test_Support
 import Standard_Library_Extensions_Test_Support
 import Stripe
+import Stripe_Test_Support
 import Testing
 
 extension Stripe.Webhook {
@@ -42,6 +43,12 @@ extension Stripe.Webhook.Test.Integration {
         #expect(request.headers[Stripe.Webhook.Signature.field].first?.text == signature.description)
         #expect(await HTTP.answer(request, with: Self.served(into: events)).status == .noContent)
         #expect(events.calls == [try Stripe.Event(Array(Self.payload.utf8))])
+    }
+
+    @Test
+    func `the webhook's router reads back the delivery it prints`() throws {
+        let signature = Stripe.Webhook.Signature(of: Array(Self.payload.utf8), stamp: "1765400000", secret: Self.secret)
+        #expect(try Stripe.Webhook.Laws.reads(.deliver(Self.payload, signature: signature)))
     }
 
     @Test(.hang)
