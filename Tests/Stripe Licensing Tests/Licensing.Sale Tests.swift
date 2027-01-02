@@ -213,7 +213,7 @@
                 var body = ""
                 var authorization: String?
                 func note(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>) {
-                    body = String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                    body = String(decoding: request.content ?? [], as: UTF8.self)
                     authorization = request.headers[.authorization].first?.text
                 }
             }
@@ -259,7 +259,7 @@
             actor Asked {
                 var bodies: [String: String] = [:]
                 func note(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>) {
-                    bodies[request.target.reference ?? ""] = String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                    bodies[request.target.reference ?? ""] = String(decoding: request.content ?? [], as: UTF8.self)
                 }
             }
             let asked = Asked()

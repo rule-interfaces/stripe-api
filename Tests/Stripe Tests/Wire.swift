@@ -26,7 +26,7 @@ enum Wire {
             let asked = Asked(
                 method: request.method,
                 reference: request.target.reference ?? "",
-                body: String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self),
+                body: String(decoding: request.content ?? [], as: UTF8.self),
                 key: request.headers[.init(unchecked: "Idempotency-Key")].first?.text
             )
             sent.withLock { $0 = asked }

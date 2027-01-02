@@ -10,7 +10,7 @@
         static let refusedError = Stripe.ApiErrors(type: .cardError, code: "card_declined")
         static let refusedResponse: HTTP.Router.Response = {
             var response = HTTP.Router.Response(status: .badRequest)
-            response.content = Array(#"{"error":{"type":"card_error","code":"card_declined"}}"#.utf8).map(Byte.init(bitPattern:))
+            response.content = [Byte](utf8: #"{"error":{"type":"card_error","code":"card_declined"}}"#)
             return response
         }()
 
