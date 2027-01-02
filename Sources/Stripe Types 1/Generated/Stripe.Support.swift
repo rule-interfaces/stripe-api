@@ -18,7 +18,7 @@ extension Stripe {
 
 extension Stripe {
     public static func has(_ json: JSON, _ keys: [String]) -> Bool {
-        let present = Swift.Set((json.object ?? []).map(\.key))
+        let present = Swift.Set((json.object ?? []).map({ $0.key }))
         return keys.allSatisfy(present.contains)
     }
 }
